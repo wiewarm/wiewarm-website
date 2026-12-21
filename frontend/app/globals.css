@@ -54,49 +54,79 @@ html[data-font='fraunces'] { --font-body: "Fraunces Variable", serif; --font-hea
 }
 
 .page-frame { min-height: 100vh; display: flex; flex-direction: column; background: linear-gradient(90deg, #ffc928 0 28%, #ff654f 28% 42%, #00bfa6 42% 72%, #007ea7 72%) top / 100% .38rem no-repeat, linear-gradient(115deg, #00bfa6, #00afcb 58%, #007ea7) top / 100% 10rem no-repeat, var(--background); }
+/* Type scale: body for controls and table text, meta for labels and badges, note for hints. */
+/* Reserve the scrollbar so short and long pages keep the same width. */
+html { scrollbar-gutter: stable; }
+:root { --fs-body: 1rem; --fs-meta: .8125rem; --fs-note: .75rem; }
 .site-shell { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; }
 .site-header { padding: 1.1rem 0 .9rem; border-bottom: 3px solid var(--foreground); }
 .header-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
-.brand { display: inline-flex; align-items: center; gap: .7rem; color: var(--foreground); font-family: var(--font-heading-face); font-weight: 850; font-size: 1.45rem; text-decoration: none; letter-spacing: -.045em; }
-.brand > span:last-child span { color: var(--primary); }
-.brand-mark { position: relative; display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border: 2px solid var(--foreground); border-radius: 50%; color: var(--foreground); background: var(--accent); box-shadow: 4px 4px 0 #ff654f; }
-.brand-mark svg { position: absolute; width: 1.15rem; }
-.brand-sun { transform: translateY(-.36rem); }
-.brand-waves { transform: translateY(.45rem); }
+.brand { color: var(--primary); font-family: var(--font-heading-face); font-weight: 800; font-size: 1.4rem; text-decoration: none; letter-spacing: -.045em; }
+@supports (background-clip: text) {
+  .brand { background-image: linear-gradient(90deg, var(--primary), var(--foreground)); background-clip: text; color: transparent; }
+}
+@media (forced-colors: active) {
+  .brand { background-image: none; color: LinkText; }
+}
 .header-tools { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: .65rem 1rem; }
-.font-selector, .design-selector { display: flex; align-items: center; gap: .55rem; color: var(--foreground); font-size: .78rem; font-weight: 800; }
-.font-selector select, .design-selector select { min-width: 10.5rem; height: 2.35rem; padding: 0 2rem 0 .75rem; border: 2px solid var(--foreground); border-radius: .55rem; color: var(--foreground); background: white; font: inherit; cursor: pointer; }
+.font-selector { display: flex; align-items: center; gap: .55rem; color: var(--foreground); font-size: .78rem; font-weight: 800; }
+.font-selector select { min-width: 10.5rem; height: 2.35rem; padding: 0 2rem 0 .75rem; border: 2px solid var(--foreground); border-radius: .55rem; color: var(--foreground); background: white; font: inherit; cursor: pointer; }
 .page-main { flex: 1; padding-block: clamp(2rem, 6vw, 5rem); }
 .home-main { padding-top: .7rem; }
 .eyebrow { display: flex; align-items: center; gap: .5rem; margin: 0 0 .7rem; color: var(--foreground); font-size: .83rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
 .eyebrow svg { width: 1.1rem; }
 .error-card h1 { margin: 0; max-width: 760px; font-size: clamp(2.25rem, 6vw, 4.8rem); line-height: .98; letter-spacing: -.065em; }
 .finder-card { overflow: hidden; border: 2px solid var(--foreground); border-radius: 1rem; background: var(--card); box-shadow: 8px 8px 0 rgb(0 59 92 / .18); }
-.filter-bar { padding: 1.15rem; background: var(--accent); border-bottom: 2px solid var(--foreground); }
+.filter-bar { display: flex; align-items: center; gap: .75rem; padding: 1.15rem; background: var(--accent); border-bottom: 2px solid var(--foreground); }
 .search-field { position: relative; flex: 1; min-width: 14rem; }
-.search-field svg { position: absolute; left: .95rem; top: .84rem; width: 1.1rem; z-index: 1; color: var(--foreground); }
-.search-field input { height: 3rem; padding-left: 2.7rem; border: 2px solid var(--foreground); background: white; }
+.search-field svg { position: absolute; left: .95rem; top: 50%; transform: translateY(-50%); width: 1.1rem; height: 1.1rem; z-index: 1; color: var(--foreground); }
+.search-field input { display: block; height: 3rem; font-size: var(--fs-body); padding-left: 2.7rem; border: 2px solid var(--foreground); background: white; }
+/* Shared look for the library Select: same inset before the text and after the chevron. */
+[data-slot='select-trigger'] { height: 2.5rem; gap: .75rem; padding: 0 1rem; border: 2px solid var(--foreground); border-radius: .55rem; color: var(--foreground); background: white; font-size: var(--fs-body); cursor: pointer; }
+[data-slot='select-trigger'] svg { width: 1rem; height: 1rem; color: var(--foreground); }
+[data-slot='select-content'] { padding: .3rem; border-radius: .7rem; }
+[data-slot='select-item'] { min-height: 2.4rem; padding: .45rem 2.25rem .45rem .8rem; border-radius: .45rem; font-size: var(--fs-body); cursor: pointer; }
+[data-slot='select-item'][data-highlighted] { color: var(--secondary-foreground); background: var(--secondary); }
+[data-slot='select-item'] > * { color: inherit; }
+[data-slot='select-item'][data-selected] { font-weight: 650; }
+[data-slot='select-item'] svg { color: var(--primary); }
+.canton-filter { flex: none; width: 11rem; height: 3rem; }
+.page-size-select { min-width: 6rem; }
+.outdated-reading { display: block; margin-top: .2rem; color: var(--destructive); font-size: var(--fs-note); font-weight: 600; }
 .search-suggestions { position: absolute; z-index: 30; top: calc(100% + .35rem); right: 0; left: 0; max-height: min(18rem, 50dvh); margin: 0; padding: .35rem; overflow-y: auto; overscroll-behavior: contain; list-style: none; border: 1px solid var(--border); border-radius: .8rem; color: var(--popover-foreground); background: var(--popover); box-shadow: 0 18px 40px rgb(0 0 0 / .18); }
 .search-suggestions[hidden] { display: none; }
-.search-suggestions li { display: flex; align-items: center; min-height: 2.75rem; padding: .5rem .75rem; border-radius: .55rem; font-size: 1rem; text-align: left; cursor: pointer; }
+.search-suggestions li { display: flex; align-items: center; min-height: 2.75rem; padding: .5rem .75rem; border-radius: .55rem; font-size: var(--fs-body); text-align: left; cursor: pointer; }
 .search-suggestions li:hover, .search-suggestions li[aria-selected=true] { background: var(--muted); }
-.result-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.4rem; padding: .8rem 1.2rem; }
+.result-bar { display: flex; font-size: var(--fs-body); align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.4rem; padding: .8rem 1.2rem; }
 .result-bar p { margin: 0; color: var(--muted-foreground); }
 .result-bar strong { color: var(--foreground); }
-.page-size-form { display: flex; align-items: center; gap: .55rem; color: var(--muted-foreground); font-size: .85rem; }
+.page-size-form { display: flex; align-items: center; gap: .55rem; color: var(--muted-foreground); }
 .temperature-table { min-width: 850px; border-top: 2px solid var(--foreground); }
 .temperature-table th { padding-inline: 1rem; height: 3rem; color: white; background: var(--foreground); }
-.temperature-table td { padding: .85rem 1rem; }
+.temperature-table td { padding: .85rem 1rem; font-size: var(--fs-body); }
 .temperature-table tbody tr:nth-child(even) { background: #fff4d6; }
-.sort-link { display: inline-flex; align-items: center; gap: .35rem; color: white; text-decoration: none; font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .055em; }
+.sort-link { display: inline-flex; align-items: center; gap: .35rem; color: white; text-decoration: none; font-size: var(--fs-meta); font-weight: 800; text-transform: uppercase; letter-spacing: .055em; }
 .sort-link:hover, .pool-link:hover { text-decoration: underline; }
 .sort-link svg { width: .9rem; }
 .location-cell { font-weight: 700; }
 .pool-link { color: var(--primary); font-weight: 720; }
-.temperature-value { display: inline-flex; align-items: center; justify-content: center; min-width: 4rem; padding: .35rem .6rem; border: 1.5px solid var(--foreground); border-radius: 999px; color: var(--foreground); background: var(--accent); font-family: var(--font-heading-face); font-size: 1rem; font-weight: 850; }
-.canton-pill { display: inline-block; min-width: 2.35rem; padding: .2rem .4rem; border-radius: .4rem; color: var(--foreground); background: var(--secondary); text-align: center; font-size: .78rem; font-weight: 850; }
+.temperature-value { display: inline-flex; align-items: center; justify-content: center; min-width: 4rem; padding: .35rem .6rem; border: 1.5px solid var(--foreground); border-radius: 999px; color: var(--foreground); background: var(--accent); font-family: var(--font-heading-face); font-size: var(--fs-body); font-weight: 850; }
+.canton-pill { display: inline-block; min-width: 2.35rem; padding: .2rem .4rem; border-radius: .4rem; color: var(--foreground); background: var(--secondary); text-align: center; font-size: var(--fs-meta); font-weight: 850; }
+/* Links target #temperaturen; the margin keeps the header in view, so on desktop the page does not scroll at all. */
+#temperaturen { scroll-margin-top: 6rem; }
+/* Fixed column widths: switching pages must not move columns with the content. */
+@media (min-width: 761px) {
+  .temperature-table { table-layout: fixed; }
+  .temperature-table td { white-space: normal; overflow-wrap: anywhere; }
+  .temperature-table th:nth-child(1) { width: 14%; } .temperature-table th:nth-child(2) { width: 19%; } .temperature-table th:nth-child(3) { width: 21%; }
+  .temperature-table th:nth-child(4) { width: 13%; } .temperature-table th:nth-child(5) { width: 15%; } .temperature-table th:nth-child(6) { width: 8%; } .temperature-table th:nth-child(7) { width: 10%; }
+}
 .table-pagination { padding: 1rem; border-top: 2px solid var(--foreground); }
-.page-indicator { display: inline-block; min-width: 7.5rem; text-align: center; color: var(--muted-foreground); font-size: .85rem; }
+.pagination-arrow { width: 2rem; height: 2rem; border-radius: 999px; }
+.pagination-arrow svg { width: 1rem; height: 1rem; }
+/* Inactive controls stay visible at the library default opacity; WCAG exempts them from contrast minimums. */
+.pagination-arrow[aria-disabled='true'] { opacity: .5; pointer-events: none; }
+.page-indicator { display: inline-block; min-width: 7.5rem; text-align: center; color: var(--muted-foreground); font-size: var(--fs-body); }
 [aria-disabled=true] { pointer-events: none; opacity: .42; }
 .empty-state, .error-card { display: grid; justify-items: center; text-align: center; padding: 4rem 1.5rem; }
 .empty-state svg, .error-card > svg { width: 2.8rem; height: 2.8rem; color: var(--primary); margin-bottom: 1rem; }
@@ -161,11 +191,17 @@ html[data-font='fraunces'] { --font-body: "Fraunces Variable", serif; --font-hea
 .forecast-source a { text-decoration: underline; }
 .muted-copy { color: var(--muted-foreground); }
 .site-footer { margin-top: 2rem; padding: 1.8rem 0; color: white; background: var(--foreground); font-size: .85rem; }
-.footer-inner { padding-top: 0; }.footer-inner p { margin: 0; }.footer-inner a { color: white; }
+.footer-inner { padding-top: 0; }.footer-inner p { margin: 0; }
+/* Links and link-styled buttons in the footer share one look: underlined, thicker on hover. */
+.footer-inner :is(a, .cookie-settings-link) { color: white; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.footer-inner :is(a, .cookie-settings-link):hover { text-decoration-thickness: 2px; }
+.footer-links { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+/* Visual separator only; the empty alt text keeps screen readers from announcing it. */
+.footer-links li + li::before { content: '·' / ''; margin-inline: .35em; }
 
 @media (max-width: 760px) {
   .site-shell { width: min(100% - 1.2rem, 1180px); }.header-inner { align-items: flex-start; }.header-tools { align-items: flex-end; flex-direction: column; }.page-main { padding-block: 2rem; }.home-main { padding-top: .35rem; }
-  .filter-bar { align-items: stretch; flex-direction: column; }.search-field { min-width: 0; }
+  .filter-bar { align-items: stretch; flex-direction: column; }.search-field { min-width: 0; }.canton-filter { width: 100%; }
   .result-bar, .footer-inner { align-items: flex-start; flex-direction: column; }.page-size-form { flex-wrap: wrap; }
   .detail-layout { grid-template-columns: 1fr; }.detail-sidebar { position: static; }
   .info-grid { grid-template-columns: 1fr; }.info-wide { grid-column: auto; }
@@ -173,12 +209,12 @@ html[data-font='fraunces'] { --font-body: "Fraunces Variable", serif; --font-hea
   .image-gallery button { flex-basis: calc((100% - .7rem) / 2); }
   .temperature-table tbody tr { position: relative; cursor: pointer; }
   .temperature-table .pool-link::after { position: absolute; z-index: 1; inset: 0; content: ''; }
-  /* Sommerfrische has its own card layout; elsewhere keep Ort, Bad and Wasser so the temperature fits without scrolling. */
-  html:not([data-design='sommerfrische']) .temperature-table { min-width: 0; }
-  html:not([data-design='sommerfrische']) .temperature-table :is(th, td):is(:nth-child(3), :nth-child(5), :nth-child(6), :nth-child(7)) { display: none; }
-  html:not([data-design='sommerfrische']) .temperature-table :is(th, td) { padding-inline: .6rem; }
-  html:not([data-design='sommerfrische']) .temperature-table td { white-space: normal; }
-  html:not([data-design='sommerfrische']) .temperature-table .sort-link { letter-spacing: 0; font-size: .7rem; }
+  /* Keep Ort, Bad and Wasser so the temperature fits without scrolling. */
+  html[data-design='alpine-lake'] .temperature-table { min-width: 0; }
+  html[data-design='alpine-lake'] .temperature-table :is(th, td):is(:nth-child(3), :nth-child(5), :nth-child(6), :nth-child(7)) { display: none; }
+  html[data-design='alpine-lake'] .temperature-table :is(th, td) { padding-inline: .6rem; }
+  html[data-design='alpine-lake'] .temperature-table td { white-space: normal; }
+  html[data-design='alpine-lake'] .temperature-table .sort-link { letter-spacing: 0; font-size: .7rem; }
 }
 
 @media (max-width: 450px) { .image-gallery button { flex-basis: 100%; } }
@@ -302,3 +338,9 @@ html[data-font='fraunces'] { --font-body: "Fraunces Variable", serif; --font-hea
 .history-empty { padding: 2rem 0; text-align: center; }
 @media (max-width: 760px) { .history-chart { height: 16rem; } }
 .footer-inner { flex-wrap: wrap; }
+
+.skip-link { position: fixed; z-index: 100; top: .5rem; left: 1rem; padding: .8rem 1.1rem; transform: translateY(-160%); border-radius: .5rem; background: var(--foreground); color: var(--background); }
+.skip-link:focus { transform: translateY(0); }
+.result-summary { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+.clear-filters { display: inline-flex; align-items: center; gap: .3rem; font-size: .78rem; color: var(--primary); }
+.clear-filters svg { width: .85rem; height: .85rem; }

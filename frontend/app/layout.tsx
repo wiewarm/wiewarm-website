@@ -12,12 +12,10 @@ import '@fontsource-variable/unbounded';
 import '@fontsource-variable/fraunces';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
-import { defaultDesign } from '@/lib/designs';
 import { CookieConsent } from '@/components/cookie-consent';
 import { analyticsId } from '@/lib/consent';
 import './globals.css';
 import './designs.css';
-import './sommerfrische.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://wiewarm.ch'),
@@ -27,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="de-CH" data-design={defaultDesign} ><body>
+  return <html lang="de-CH" data-design="alpine-lake"><body>
     <a className="skip-link" href="#main-content">Zum Inhalt springen</a>
     <CookieConsent measurementId={analyticsId(process.env)}>
       <div className="page-frame"><SiteHeader />{children}<SiteFooter /></div>
