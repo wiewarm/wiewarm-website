@@ -58,7 +58,7 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Pa
       <div className="result-bar"><div className="result-summary"><p><strong>{filtered.length}</strong> {resultLabel}</p>{hasFilters ? <Link className="clear-filters" href={`/?${toQueryString(query, { q: '', ort: '', bad: '', becken: '', plz: '', kanton: '', page: 1 })}#temperaturen`}><X aria-hidden="true" /> Filter löschen</Link> : null}</div>
         <form key={`size-${toQueryString(query)}`} action="/#temperaturen" method="get" className="page-size-form">
           {(['q', 'ort', 'bad', 'becken', 'plz', 'kanton', 'sort', 'direction'] as const).map((key) => query[key] ? <input key={key} type="hidden" name={key} value={String(query[key])} /> : null)}
-          <label htmlFor="page-size">Bäder pro Seite</label>
+          <label htmlFor="page-size">Pro Seite</label>
           <PageSizeSelect pageSize={query.pageSize} />
         </form>
       </div>
@@ -68,7 +68,7 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Pa
       </TableRow></TableHeader><TableBody>{visible.map((row) => <TableRow key={row.beckenid}>
         <TableCell className="location-cell">{row.ort}</TableCell>
         <TableCell><Link className="pool-link" href={`/bad/${encodeURIComponent(row.badidText)}`}>{row.bad}</Link></TableCell>
-        <TableCell>{row.becken}</TableCell><TableCell><span className="temperature-value" data-warmth={temperatureWarmth(row.temp)}>{formatTemperature(row.temp)}</span></TableCell>
+        <TableCell>{row.becken}</TableCell><TableCell><data className="temperature-value" value={row.temp} data-warmth={temperatureWarmth(row.temp)}>{formatTemperature(row.temp)}</data></TableCell>
         <TableCell><time dateTime={row.date}>{formatReadingDate(row.datePretty, row.date)}</time>{isOutdatedReading(row.date) ? <small className="outdated-reading">Älterer Messwert</small> : null}</TableCell><TableCell>{row.plz || '–'}</TableCell>
         <TableCell><span className="canton-pill">{row.kanton || '–'}</span></TableCell>
       </TableRow>)}</TableBody></Table> : <div className="empty-state"><Search aria-hidden="true" /><h2>Hier ist es noch ganz still.</h2><p>Für diese Suche haben wir keine Messwerte. Versuche einen anderen Ort.</p><Link className="button-link" href="/#temperaturen">Alle Temperaturen anzeigen <ArrowRight aria-hidden="true" /></Link></div>}

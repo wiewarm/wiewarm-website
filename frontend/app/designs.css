@@ -29,27 +29,26 @@ html[data-design='alpine-lake'] .page-frame::before {
   content: '';
   pointer-events: none;
 }
-html[data-design='alpine-lake'] .site-header { padding: 1.2rem 0 .9rem; border-bottom: 0; }
+html[data-design='alpine-lake'] .site-header { padding: var(--space-card) 0 var(--space-block); border-bottom: 0; }
 html[data-design='alpine-lake'] .font-selector { color: var(--muted-foreground); font-weight: 700; }
 html[data-design='alpine-lake'] .font-selector select { border: 1px solid var(--input); border-radius: 999px; color: var(--foreground); background: rgb(255 255 255 / .85); }
 html[data-design='alpine-lake'] .eyebrow { color: var(--primary); }
 html[data-design='alpine-lake'] .finder-card { border: 1px solid rgb(11 42 60 / .06); border-radius: 1.6rem; background: var(--card); box-shadow: 0 1px 2px rgb(11 42 60 / .05), 0 30px 70px -28px rgb(11 90 120 / .38); }
-html[data-design='alpine-lake'] .filter-bar { padding: 1.25rem 1.3rem; border-bottom: 1px solid var(--border); background: var(--card); }
-html[data-design='alpine-lake'] .search-field svg { left: 1.1rem; color: var(--primary); }
-html[data-design='alpine-lake'] .search-field input { height: 3.2rem; padding-left: 3rem; border: 1px solid transparent; border-radius: 999px; color: var(--foreground); background: var(--muted); }
+html[data-design='alpine-lake'] .filter-bar { border-bottom: 1px solid var(--border); background: var(--card); }
+html[data-design='alpine-lake'] .search-field svg { color: var(--primary); }
+html[data-design='alpine-lake'] .search-field input { height: 3.2rem; border: 1px solid transparent; border-radius: 999px; color: var(--foreground); background: var(--muted); }
 html[data-design='alpine-lake'] .search-field input:focus-visible { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgb(11 111 143 / .14); outline: 0; }
 html[data-design='alpine-lake'] .temperature-table { border-top: 0; }
 html[data-design='alpine-lake'] .temperature-table th { height: 2.9rem; color: var(--muted-foreground); background: #f1f8fa; }
 html[data-design='alpine-lake'] .temperature-table tbody tr:nth-child(even) { background: transparent; }
 html[data-design='alpine-lake'] .temperature-table tbody tr:hover { background: #f1f8fa; }
-html[data-design='alpine-lake'] .temperature-table td { padding-block: .95rem; }
 html[data-design='alpine-lake'] .sort-link { color: var(--muted-foreground); }
 html[data-design='alpine-lake'] .sort-link:hover { color: var(--primary); }
 html[data-design='alpine-lake'] .pool-link, html[data-design='alpine-lake'] .contact-links a { color: var(--primary); font-weight: 650; }
 html[data-design='alpine-lake'] .temperature-value { min-width: 4.2rem; border: 0; border-radius: 999px; color: var(--accent-foreground); background: linear-gradient(135deg, #ffe0a0, #ffb547); font-weight: 800; }
 html[data-design='alpine-lake'] .temperature-value[data-warmth='mild'] { color: #0a4a44; background: linear-gradient(135deg, #d6f4ea, #9fe0cd); }
 html[data-design='alpine-lake'] .temperature-value[data-warmth='cool'] { color: var(--secondary-foreground); background: linear-gradient(135deg, #e4f5fa, #b4e0ee); }
-html[data-design='alpine-lake'] [data-slot='select-trigger'] { padding-inline: 1.1rem; border: 1px solid transparent; border-radius: 999px; background: var(--muted); transition: background-color .15s, border-color .15s, box-shadow .15s; }
+html[data-design='alpine-lake'] [data-slot='select-trigger'] { border: 1px solid transparent; border-radius: 999px; background: var(--muted); transition: background-color .15s, border-color .15s, box-shadow .15s; }
 html[data-design='alpine-lake'] [data-slot='select-trigger']:hover { background: var(--secondary); }
 html[data-design='alpine-lake'] [data-slot='select-trigger']:is(:focus-visible, [data-popup-open]) { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgb(11 111 143 / .14); outline: 0; }
 html[data-design='alpine-lake'] [data-slot='select-trigger'] svg { color: var(--primary); }
@@ -86,15 +85,16 @@ html[data-design='alpine-lake'] .footer-inner :is(a, .cookie-settings-link) { co
 /* Mobile: two-line rows with the measurement time under the temperature. */
 @media (max-width: 760px) {
   html[data-design='alpine-lake'] .temperature-table, html[data-design='alpine-lake'] .temperature-table tbody, html[data-design='alpine-lake'] .temperature-table thead { display: block; }
-  html[data-design='alpine-lake'] .temperature-table thead tr { display: flex; justify-content: space-between; gap: .5rem; padding: .75rem .9rem; background: #f1f8fa; }
+  html[data-design='alpine-lake'] .temperature-table thead tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .75rem; padding: .75rem .9rem; background: #f1f8fa; }
   html[data-design='alpine-lake'] .temperature-table th { height: auto; padding: 0; background: transparent; }
   html[data-design='alpine-lake'] .temperature-table th:nth-child(5) { display: block; }
   html[data-design='alpine-lake'] .temperature-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .15rem .75rem; padding: .8rem .9rem; }
+  /* Header cells share the row grid, so each label sits above its value. */
   html[data-design='alpine-lake'] .temperature-table td { display: block; height: auto; padding: 0; border: 0; white-space: normal; }
-  html[data-design='alpine-lake'] .temperature-table td:nth-child(2) { grid-row: 1; grid-column: 1; }
-  html[data-design='alpine-lake'] .temperature-table td:nth-child(1) { grid-row: 2; grid-column: 1; color: var(--muted-foreground); font-size: .85rem; font-weight: 400; }
-  html[data-design='alpine-lake'] .temperature-table td:nth-child(4) { grid-row: 1; grid-column: 2; justify-self: end; }
-  html[data-design='alpine-lake'] .temperature-table td:nth-child(5) { display: block; grid-row: 2; grid-column: 2; justify-self: end; color: var(--muted-foreground); font-size: .75rem; white-space: nowrap; }
+  html[data-design='alpine-lake'] .temperature-table :is(td, th):nth-child(2) { grid-row: 1; grid-column: 1; }
+  html[data-design='alpine-lake'] .temperature-table :is(td, th):nth-child(1) { grid-row: 2; grid-column: 1; color: var(--muted-foreground); font-size: .85rem; font-weight: 400; }
+  html[data-design='alpine-lake'] .temperature-table :is(td, th):nth-child(4) { grid-row: 1; grid-column: 2; justify-self: end; }
+  html[data-design='alpine-lake'] .temperature-table :is(td, th):nth-child(5) { display: block; grid-row: 2; grid-column: 2; justify-self: end; text-align: right; color: var(--muted-foreground); font-size: .75rem; white-space: nowrap; }
 }
 @media (max-width: 760px) {
   .header-tools { width: min(15rem, 55vw); }
