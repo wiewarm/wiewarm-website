@@ -343,16 +343,16 @@ html { scrollbar-gutter: stable; }
 .info-wide { column-span: all; margin-top: var(--space-section); }
 .info-card { line-height: 1.6; }
 .info-card h2 { scroll-margin-top: var(--space-section); }
-.info-card h3 { margin: var(--space-card) 0 var(--space-icon); font-size: var(--fs-body); }
+.info-card h3 { margin: var(--space-card) 0 var(--space-icon); font-size: var(--fs-body); font-weight: 700; }
 .info-card p { margin: 0 0 var(--space-block); }
 /* Tailwind's preflight drops list markers; prose lists keep their bullets so the indent has a reason. */
 .info-card ul { margin: 0 0 var(--space-block); padding-left: var(--space-card); list-style: disc; }
 .info-card > :last-child { margin-bottom: 0; }
 .info-card a { color: var(--primary); font-weight: 600; }
 .info-card .info-section-link { color: inherit; font-weight: inherit; }
-/* Sized in em so the anchor icon scales with its heading. Link2 is a flat glyph (it fills under half its box),
-   so the box is a bit larger than the text to give the chain the visual weight of the letters. */
-.info-section-link svg { display: inline-block; width: 1.1em; height: 1.1em; margin-left: .35em; vertical-align: -.2em; color: var(--muted-foreground); transition: color .15s; }
+/* Sized in em so the anchor icon scales with its heading. The diagonal chain fills its box, so it stays a bit
+   smaller than the text to match the letters' weight. */
+.info-section-link svg { display: inline-block; width: .85em; height: .85em; margin-left: .35em; vertical-align: -.1em; color: color-mix(in oklab, var(--muted-foreground) 60%, white); transition: color .15s; }
 .info-section-link:hover svg, .info-section-link:focus-visible svg { color: var(--primary); }
 .info-team, .info-apps { padding: 0 !important; list-style: none; }
 .info-team li, .info-apps li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-hair) var(--space-block); padding: var(--space-tight) 0; border-top: var(--border-hairline); }
@@ -361,6 +361,8 @@ html { scrollbar-gutter: stable; }
 /* Rows share the height of the tallest entry; keep each entry's lines packed at the top instead of spread out. */
 .info-apps li { display: grid; align-content: start; gap: var(--space-hair); }
 .info-apps li > span { font-size: var(--fs-small); }
+/* Title and its source on one line, like name and role in the team list; wraps under the title when space runs out. */
+.info-entry-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-tight); }
 /* The same entry rows in a single column, for the half-width cards. */
 .info-apps.info-list { grid-template-columns: minmax(0, 1fr); }
 /* Outbound links end in an arrow icon and open in a new tab, like the website link on a pool page. */
@@ -407,6 +409,7 @@ html { scrollbar-gutter: stable; }
 .admin-basin .admin-hint { grid-column: 1 / -1; margin: 0; }
 .login-card .admin-hint { margin-top: var(--space-card); }
 .admin-hint, .admin-hint-list { color: var(--muted-foreground); font-size: var(--fs-meta); }
+.admin-hint a { color: var(--primary); font-weight: 600; }
 .admin-hint-list { margin: 0; padding-left: var(--space-card); }
 .admin-feedback { display: flex; align-items: center; gap: var(--space-tight); margin: 0; padding: var(--space-tight) var(--space-inner); border-radius: var(--radius-tag); font-size: var(--fs-small); font-weight: 600; }
 .admin-feedback svg { width: 1.1rem; height: 1.1rem; flex: 0 0 auto; }
