@@ -1,5 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { isOutdatedReading } from '@/lib/format-date';
+import { formatReadingDate, isOutdatedReading } from '@/lib/format-date';
+
+describe('formatReadingDate', () => {
+  it('formats older readings as dd.mm.yy', () => {
+    expect(formatReadingDate('20.09.', '2026-09-20T14:30:00')).toBe('20.09.26');
+    expect(formatReadingDate('', '2009-08-14')).toBe('14.08.09');
+  });
+
+  it('keeps the API label for same-day readings and unparsable dates', () => {
+    expect(formatReadingDate('heute, 14:30', '2026-12-21T14:30:00')).toBe('heute, 14:30');
+    expect(formatReadingDate('gestern', '')).toBe('gestern');
+  });
+});
 
 describe('isOutdatedReading', () => {
   const now = Date.parse('2026-07-15T12:00:00');

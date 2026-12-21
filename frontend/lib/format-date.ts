@@ -1,8 +1,8 @@
-/** Shows a reading's full date with year; same-day readings keep the API's time-only label. */
+/** Shows a reading's date with a two-digit year (dd.mm.yy); same-day readings keep the API's time-only label. */
 export function formatReadingDate(datePretty: string, date: string): string {
   if (datePretty.includes(':')) return datePretty;
   const [year, month, day] = date.slice(0, 10).split('-');
-  return year && month && day ? `${day}.${month}.${year}` : datePretty;
+  return year && month && day ? `${day}.${month}.${year.slice(-2)}` : datePretty;
 }
 
 const outdatedAfterMs = 7 * 86_400_000;

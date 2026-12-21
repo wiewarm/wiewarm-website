@@ -2,10 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { formatTemperature, temperatureWarmth } from '@/lib/format-temperature';
 
 describe('formatTemperature', () => {
-  it('formats temperatures with one decimal, a space, and Celsius', () => {
-    expect(formatTemperature(8.6)).toBe('8.6 °C');
-    expect(formatTemperature(20)).toBe('20.0 °C');
-    expect(formatTemperature(-1.25)).toBe('-1.3 °C');
+  it('formats temperatures with one decimal, a no-break space, and Celsius', () => {
+    expect(formatTemperature(8.6)).toBe('8.6\u00A0°C');
+    expect(formatTemperature(20)).toBe('20.0\u00A0°C');
+    expect(formatTemperature(-1.25)).toBe('-1.3\u00A0°C');
+  });
+
+  // Regression: a normal space let table cells wrap the unit onto its own line.
+  it('never contains a breakable space', () => {
+    expect(formatTemperature(26.4)).not.toMatch(/ /);
   });
 
   it('returns a dash when no finite temperature is available', () => {

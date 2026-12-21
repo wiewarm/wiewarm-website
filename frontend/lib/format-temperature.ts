@@ -1,7 +1,7 @@
-/** Formats every user-facing temperature consistently. */
+/** Formats every user-facing temperature consistently. A no-break space keeps number and unit on one line. */
 export function formatTemperature(value: number | null | undefined): string {
   if (value === null || value === undefined || !Number.isFinite(value)) return '–';
-  return `${value.toFixed(1)} °C`;
+  return `${value.toFixed(1)}\u00A0°C`;
 }
 
 export type Warmth = 'cool' | 'mild' | 'warm';
