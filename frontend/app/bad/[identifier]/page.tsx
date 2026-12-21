@@ -99,14 +99,12 @@ export default async function SwimmingLocationPage({ params }: { params: Promise
           <div className="notice-list">{visibleNotices.map((notice, index) => <article key={`${notice.date}-${index}`}><time dateTime={notice.date}>{formatReadingDate(notice.datePretty, notice.date)}</time><p>{notice.info}</p></article>)}</div>
         </section> : null}
 
-        {(location.openingHours || location.prices || location.images.length || location.info) ? <section className="info-grid">
-          {location.openingHours ? <InfoBlock icon={<Clock3 />} title="Öffnungszeiten" text={location.openingHours} /> : null}
-          {location.prices ? <InfoBlock icon={<Banknote />} title="Preise" text={location.prices} /> : null}
-          {location.images.length ? <section className="detail-card info-wide" aria-labelledby="images-heading"><div className="section-heading"><div className="section-icon"><Images aria-hidden="true" /></div><div><h2 id="images-heading">Bilder</h2></div></div>
-            <ImageGallery images={location.images} name={location.name} city={location.city} />
-          </section> : null}
-          {location.info ? <InfoBlock icon={<Info />} title="Weitere Informationen" text={location.info} wide /> : null}
+        {location.openingHours ? <InfoBlock icon={<Clock3 />} title="Öffnungszeiten" text={location.openingHours} half /> : null}
+        {location.prices ? <InfoBlock icon={<Banknote />} title="Preise" text={location.prices} half /> : null}
+        {location.images.length ? <section className="detail-card" aria-labelledby="images-heading"><div className="section-heading"><div className="section-icon"><Images aria-hidden="true" /></div><div><h2 id="images-heading">Bilder</h2></div></div>
+          <ImageGallery images={location.images} name={location.name} city={location.city} />
         </section> : null}
+        {location.info ? <InfoBlock icon={<Info />} title="Weitere Informationen" text={location.info} /> : null}
       </div>
 
       <aside className="detail-sidebar">
@@ -160,6 +158,6 @@ function linkify(text: string): React.ReactNode[] {
   return nodes;
 }
 
-function InfoBlock({ icon, label, title, text, wide = false }: { icon: React.ReactNode; label?: string; title: string; text: string; wide?: boolean }) {
-  return <section className={`detail-card info-block${wide ? ' info-wide' : ''}`}><div className="section-heading"><div className="section-icon">{icon}</div><div>{label ? <p>{label}</p> : null}<h2>{title}</h2></div></div><p className="preformatted">{linkify(text)}</p></section>;
+function InfoBlock({ icon, title, text, half = false }: { icon: React.ReactNode; title: string; text: string; half?: boolean }) {
+  return <section className={half ? 'detail-card detail-half' : 'detail-card'}><div className="section-heading"><div className="section-icon">{icon}</div><div><h2>{title}</h2></div></div><p className="preformatted">{linkify(text)}</p></section>;
 }
