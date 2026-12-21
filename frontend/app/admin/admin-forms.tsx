@@ -43,7 +43,7 @@ function Field({ label, id, className = '', children }: { label: string; id: str
 }
 
 function Submit({ pending, children, icon }: { pending: boolean; children: React.ReactNode; icon?: React.ReactNode }) {
-  return <Button type="submit" className="admin-submit" disabled={pending}>{pending ? <Loader2 className="admin-spin" aria-hidden="true" /> : icon}{children}</Button>;
+  return <Button type="submit" className="button-link admin-submit" disabled={pending}>{pending ? <Loader2 className="admin-spin" aria-hidden="true" /> : icon}{children}</Button>;
 }
 
 export function LoginForm() {

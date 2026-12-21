@@ -27,7 +27,7 @@
   --destructive: #d9482f; --border: #d6e7ec; --input: #bcd6de; --ring: #0b6f8f; --radius: 1rem;
   /* Table headers and row hover. */
   --surface-subtle: #f1f8fa;
-  /* Deep lake blue for the contact and weather cards and the primary button. */
+  /* Deep lake blue for the contact and weather cards. */
   --surface-deep: linear-gradient(155deg, #0e86a8, #0a4f6b);
   /* Status colours for notices and form feedback. */
   --success: #e3f6ec; --success-foreground: #11623a;
@@ -163,9 +163,9 @@ html { scrollbar-gutter: stable; }
 /* Weights: bold for values (temperature, counts), semibold for links, regular for the rest. */
 .location-cell { font-weight: 400; }
 .pool-link { color: var(--primary); font-weight: 650; }
-.temperature-value { display: inline-flex; align-items: center; justify-content: center; min-width: 5.25rem; padding: var(--space-icon) var(--space-inner); border-radius: var(--radius-pill); color: var(--accent-foreground); background: linear-gradient(135deg, #ffe0a0, #ffb547); font-family: var(--font-heading-face); font-size: var(--fs-body); font-weight: 800; }
-.temperature-value[data-warmth='mild'] { color: #0a4a44; background: linear-gradient(135deg, #d6f4ea, #9fe0cd); }
-.temperature-value[data-warmth='cool'] { color: var(--secondary-foreground); background: linear-gradient(135deg, #e4f5fa, #b4e0ee); }
+.temperature-value { display: inline-flex; align-items: center; justify-content: center; min-width: 5.25rem; padding: var(--space-icon) var(--space-inner); border-radius: var(--radius-pill); color: var(--accent-foreground); background: #ffd07c; font-family: var(--font-heading-face); font-size: var(--fs-body); font-weight: 800; }
+.temperature-value[data-warmth='mild'] { color: #0a4a44; background: #bdeadb; }
+.temperature-value[data-warmth='cool'] { color: var(--secondary-foreground); background: #cbeaf4; }
 .canton-pill { display: inline-block; min-width: 2.35rem; padding: var(--space-hair) var(--space-icon); border-radius: var(--radius-tag); color: var(--muted-foreground); background: var(--muted); text-align: center; font-size: var(--fs-meta); font-weight: 700; }
 /* Links target #temperaturen; the margin keeps the header in view, so on desktop the page does not scroll at all. */
 #temperaturen { scroll-margin-top: 6rem; }
@@ -191,9 +191,9 @@ html { scrollbar-gutter: stable; }
 .empty-state p, .error-card > p:not(.eyebrow) { color: var(--muted-foreground); }
 .error-card { max-width: 700px; margin: var(--space-page) auto; border-radius: var(--radius-panel); }
 .error-card h1 { margin: 0; max-width: 760px; font-size: var(--fs-display); line-height: .98; letter-spacing: -.065em; }
-/* Primary action, also for form submits (.admin-submit). */
-.button-link, .admin-submit { display: inline-flex; min-height: var(--control-size); align-items: center; justify-content: center; gap: var(--space-tight); padding: var(--space-inner) var(--space-block); border-radius: var(--radius-pill); color: var(--primary-foreground); background: linear-gradient(135deg, #0e86a8, var(--primary)); box-shadow: 0 8px 20px -8px rgb(11 111 143 / .7); font-size: var(--fs-small); font-weight: 700; text-decoration: none; transition: filter .2s ease, transform .2s ease; }
-:is(.button-link, .admin-submit):hover { filter: brightness(.94); }:is(.button-link, .admin-submit):active { transform: translateY(1px); }:is(.button-link, .admin-submit) svg { width: 1rem; }
+/* Primary action: flat lake blue, no gradient or glow. Also on shadcn <Button>, whose fixed height and border it resets. */
+.button-link { display: inline-flex; min-height: var(--control-size); height: auto; align-items: center; justify-content: center; gap: var(--space-tight); padding: var(--space-inner) var(--space-block); border: 0; border-radius: var(--radius-pill); color: var(--primary-foreground); background: var(--primary); font-size: var(--fs-small); font-weight: 700; text-decoration: none; cursor: pointer; transition: filter .15s, transform .15s; }
+.button-link:hover { filter: brightness(.9); }.button-link:active { transform: translateY(1px); }.button-link svg { width: 1rem; }
 .detail-main { flex: 1; padding-block: var(--page-top) 5rem; }
 /* Same surface as the menu button, but slim like .temperature-value: a pill on the lake background, not a bare text link. */
 .back-link { display: inline-flex; align-items: center; gap: var(--space-tight); margin-bottom: var(--space-section); padding: var(--space-icon) var(--space-inner); line-height: 1.25rem; border: var(--border-hairline); border-radius: var(--radius-pill); color: var(--primary); background: rgb(255 255 255 / .85); font-size: var(--fs-small); font-weight: 700; text-decoration: none; transition: background .15s, box-shadow .15s; }
@@ -217,7 +217,7 @@ html { scrollbar-gutter: stable; }
 .contact-card .section-heading p { color: rgb(255 255 255 / .75); }
 .contact-card .section-heading h2, .contact-card .contact-links a, .weather-card h2 { color: #fff; }
 .contact-card .section-icon { color: var(--primary); background: #fff; }
-.contact-card .button-link { color: var(--foreground); background: #fff; box-shadow: none; }
+.contact-card .button-link { color: var(--foreground); background: #fff; }
 .section-heading { display: flex; align-items: center; gap: var(--space-block); margin-bottom: var(--space-card); }
 .section-heading p { margin: 0 0 .1rem; color: var(--muted-foreground); font-size: var(--fs-note); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .section-heading h2, .contact-card h2, .weather-card h2 { margin: 0; font-size: var(--fs-h2); letter-spacing: -.035em; }
@@ -412,7 +412,7 @@ html { scrollbar-gutter: stable; }
 .admin-feedback svg { width: 1.1rem; height: 1.1rem; flex: 0 0 auto; }
 .admin-feedback.is-ok { background: var(--success); color: var(--success-foreground); }
 .admin-feedback.is-error { background: var(--danger); color: var(--danger-foreground); }
-.admin-submit { justify-self: start; height: auto; padding-inline: var(--space-card); border: 0; }
+.admin-submit { justify-self: start; padding-inline: var(--space-card); }
 .admin-spin { animation: admin-spin 1s linear infinite; }
 @keyframes admin-spin { to { transform: rotate(360deg); } }
 .admin-inline-form { display: grid; gap: var(--space-icon); justify-items: end; }
