@@ -84,7 +84,9 @@ html[data-font='fraunces'] { --font-body: "Fraunces Variable", serif; --font-hea
 .page-frame {
   position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 100vh; overflow-x: clip;
   background:
-    radial-gradient(circle at 92% 3rem, rgb(255 196 98 / .85) 0 2.6rem, rgb(255 196 98 / .3) 2.65rem 6rem, transparent 8.5rem),
+    /* Warm glow fades out before the waves start (about 6.7rem from the top), so they never cut it off.
+       On narrow screens the sun keeps a .6rem gap to the right edge instead of being clipped. */
+    radial-gradient(circle at min(92%, 100% - 3.2rem) 3rem, rgb(255 196 98 / .85) 0 2.6rem, rgb(255 228 175 / .5) 2.65rem, rgb(255 236 200 / .15) 3.4rem, transparent 4.2rem),
     /* Reaches --background where the waves end (5.6rem + 5.5rem), so no straight edge shows below them. */
     linear-gradient(180deg, #bfe6f2 0, #dff3f8 7rem, var(--background) 11.1rem),
     var(--background);
