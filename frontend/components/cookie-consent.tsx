@@ -13,9 +13,9 @@ function readConsent(): Consent | null {
   try { return parseConsent(localStorage.getItem(CONSENT_KEY)); } catch { return null; }
 }
 
-export function CookieSettingsButton() {
+export function CookieSettingsButton({ className = 'cookie-settings-link' }: { className?: string }) {
   const open = useContext(ConsentContext);
-  return <button type="button" className="cookie-settings-link" onClick={open}>Cookie-Einstellungen</button>;
+  return <button type="button" className={className} onClick={open}>Cookie-Einstellungen</button>;
 }
 
 export function CookieConsent({ measurementId, children }: { measurementId: string; children: ReactNode }) {

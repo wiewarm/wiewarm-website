@@ -15,7 +15,6 @@ import { SiteHeader } from '@/components/site-header';
 import { CookieConsent } from '@/components/cookie-consent';
 import { analyticsId } from '@/lib/consent';
 import './globals.css';
-import './designs.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://wiewarm.ch'),
@@ -25,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="de-CH" data-design="alpine-lake"><body>
+  return <html lang="de-CH"><body>
     <a className="skip-link" href="#main-content">Zum Inhalt springen</a>
     <CookieConsent measurementId={analyticsId(process.env)}>
       <div className="page-frame"><SiteHeader />{children}<SiteFooter /></div>

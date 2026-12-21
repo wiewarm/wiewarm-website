@@ -4,9 +4,9 @@ import { SiteMenu } from '@/components/site-menu';
 
 export function SiteHeader() {
   return <header className="site-header"><div className="site-shell header-inner">
-    <div className="header-start">
+    <div className="flex min-w-0 items-center gap-2.5 md:gap-4">
       <SiteMenu />
-      <Link className="brand" href="/" aria-label="wiewarm.ch Startseite">wiewarm.ch</Link>
+      <Link className="brand" href="/" aria-label="wiewarm.ch Startseite"><span>wiewarm.ch</span></Link>
     </div>
     <div className="header-tools"><FontSelector /></div>
   </div></header>;

@@ -4,6 +4,7 @@ import { PageSizeSelect } from '@/components/page-size-select';
 import { SearchAutocomplete } from '@/components/search-autocomplete';
 import { Pagination, PaginationContent, PaginationItem, PaginationLink } from '@/components/ui/pagination';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { ListUrlRecorder } from '@/components/back-to-list';
 import { CantonSelect } from '@/components/canton-select';
 import { formatTemperature, temperatureWarmth } from '@/lib/format-temperature';
 import { formatReadingDate, isOutdatedReading } from '@/lib/format-date';
@@ -41,7 +42,10 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Pa
   const suggestions = [...new Set(rows.flatMap((row) => [row.ort, row.bad]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'de-CH'));
   const hasFilters = Boolean(query.q || query.ort || query.bad || query.becken || query.plz || query.kanton);
 
-  return <main id="main-content" className="site-shell page-main home-main">
+  const listQuery = toQueryString(query);
+
+  return <main id="main-content" className="site-shell page-main">
+    <ListUrlRecorder url={listQuery ? `/?${listQuery}` : '/'} />
     <section className="finder-card" id="temperaturen" aria-label={`Temperatursuche mit ${rows.length} Messwerten`}>
       <form key={`search-${toQueryString(query)}`} className="filter-bar" action="/#temperaturen" method="get"
         toolname="search_water_temperatures"
@@ -68,8 +72,8 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Pa
       </TableRow></TableHeader><TableBody>{visible.map((row) => <TableRow key={row.beckenid}>
         <TableCell className="location-cell">{row.ort}</TableCell>
         <TableCell><Link className="pool-link" href={`/bad/${encodeURIComponent(row.badidText)}`}>{row.bad}</Link></TableCell>
-        <TableCell>{row.becken}</TableCell><TableCell><data className="temperature-value" value={row.temp} data-warmth={temperatureWarmth(row.temp)}>{formatTemperature(row.temp)}</data></TableCell>
-        <TableCell><time dateTime={row.date}>{formatReadingDate(row.datePretty, row.date)}</time>{isOutdatedReading(row.date) ? <small className="outdated-reading">Älterer Messwert</small> : null}</TableCell><TableCell>{row.plz || '–'}</TableCell>
+        <TableCell>{row.becken}</TableCell><TableCell><data className="temperature-value tabular-nums" value={row.temp} data-warmth={temperatureWarmth(row.temp)}>{formatTemperature(row.temp)}</data></TableCell>
+        <TableCell><time className="whitespace-nowrap tabular-nums" dateTime={row.date}>{formatReadingDate(row.datePretty, row.date)}</time>{isOutdatedReading(row.date) ? <small className="outdated-reading">Älterer Messwert</small> : null}</TableCell><TableCell><span className="whitespace-nowrap tabular-nums">{row.plz || '–'}</span></TableCell>
         <TableCell><span className="canton-pill">{row.kanton || '–'}</span></TableCell>
       </TableRow>)}</TableBody></Table> : <div className="empty-state"><Search aria-hidden="true" /><h2>Hier ist es noch ganz still.</h2><p>Für diese Suche haben wir keine Messwerte. Versuche einen anderen Ort.</p><Link className="button-link" href="/#temperaturen">Alle Temperaturen anzeigen <ArrowRight aria-hidden="true" /></Link></div>}
 

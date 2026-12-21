@@ -1,15 +1,14 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ChartLine, Clock3, ExternalLink, Images, Info, Mail, MapPin, Phone, Sun, Ticket, Waves } from 'lucide-react';
+import { Banknote, ChartLine, Clock3, ExternalLink, Images, Info, Mail, MapPin, Phone, Sun, Waves } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { TemperatureHistory } from '@/components/temperature-history';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { BackToListLink } from '@/components/back-to-list';
 import { ImageGallery } from '@/components/image-gallery';
 import { LocalForecast } from '@/components/local-forecast';
 import { formatReadingDate } from '@/lib/format-date';
-import { formatTemperature } from '@/lib/format-temperature';
+import { formatTemperature, temperatureWarmth } from '@/lib/format-temperature';
 import { getLocalForecast } from '@/lib/meteoswiss';
 import { getSwimmingLocation, getTemperatureTimeseries, latestLocationNews, normalizeRouteIdentifier, swimmingLocationExists, WiewarmApiError, type Basin } from '@/lib/wiewarm-api';
 
@@ -79,7 +78,7 @@ export default async function SwimmingLocationPage({ params }: { params: Promise
   const visibleNotices = latestNews.length ? [...latestNews, ...location.notices.filter((notice) => !latestNews.some((item) => item.date === notice.date && item.info === notice.info))] : location.notices;
 
   return <main id="main-content" className="site-shell detail-main">
-    <Button variant="ghost" nativeButton={false} render={<Link href="/" />} className="back-link"><ArrowLeft aria-hidden="true" /> Alle Temperaturen</Button>
+    <BackToListLink />
 
     <header className="detail-hero"><h1>{location.name}</h1></header>
 
@@ -87,10 +86,10 @@ export default async function SwimmingLocationPage({ params }: { params: Promise
       <div className="detail-primary">
         <section className="detail-card" aria-labelledby="basins-heading">
           <div className="section-heading"><div className="section-icon"><Waves aria-hidden="true" /></div><div><h2 id="basins-heading">Becken & Temperaturen</h2></div></div>
-          {location.basins.length ? <Table className="basin-table"><TableHeader><TableRow><TableHead>Becken</TableHead><TableHead>Temperatur</TableHead><TableHead>Status</TableHead><TableHead>Aktualisiert</TableHead></TableRow></TableHeader>
+          {location.basins.length ? <Table className="basin-table"><TableHeader><TableRow><TableHead>Becken</TableHead><TableHead>Temperatur</TableHead><TableHead>Status</TableHead><TableHead>Gemessen</TableHead></TableRow></TableHeader>
             <TableBody>{location.basins.map((basin) => <TableRow key={basin.beckenid}><TableCell><strong>{basin.name}</strong><small>{basin.type}</small></TableCell>
-              <TableCell><span className="detail-temp">{formatTemperature(basin.temp)}</span></TableCell>
-              <TableCell><Badge variant={basin.status.toLocaleLowerCase('de-CH').includes('geöffnet') ? 'default' : 'secondary'}>{basin.status || 'Unbekannt'}</Badge></TableCell>
+              <TableCell>{basin.temp === null ? '–' : <data className="temperature-value tabular-nums" value={basin.temp} data-warmth={temperatureWarmth(basin.temp)}>{formatTemperature(basin.temp)}</data>}</TableCell>
+              <TableCell><Badge className="status-pill" variant="secondary" data-open={basin.status.toLocaleLowerCase('de-CH').includes('geöffnet') || undefined}>{basin.status || 'Unbekannt'}</Badge></TableCell>
               <TableCell><time dateTime={basin.date}>{basin.date ? formatReadingDate(basin.datePretty, basin.date) : '–'}</time>{isStale(basin) ? <small className="stale-label">Älterer Messwert</small> : null}</TableCell>
             </TableRow>)}</TableBody></Table> : <p className="muted-copy">Keine Beckenangaben verfügbar.</p>}
 
@@ -102,7 +101,7 @@ export default async function SwimmingLocationPage({ params }: { params: Promise
 
         {(location.openingHours || location.prices || location.images.length || location.info) ? <section className="info-grid">
           {location.openingHours ? <InfoBlock icon={<Clock3 />} title="Öffnungszeiten" text={location.openingHours} /> : null}
-          {location.prices ? <InfoBlock icon={<Ticket />} title="Preise" text={location.prices} /> : null}
+          {location.prices ? <InfoBlock icon={<Banknote />} title="Preise" text={location.prices} /> : null}
           {location.images.length ? <section className="detail-card info-wide" aria-labelledby="images-heading"><div className="section-heading"><div className="section-icon"><Images aria-hidden="true" /></div><div><h2 id="images-heading">Bilder</h2></div></div>
             <ImageGallery images={location.images} name={location.name} city={location.city} />
           </section> : null}
@@ -118,7 +117,7 @@ export default async function SwimmingLocationPage({ params }: { params: Promise
             {location.website ? <a href={location.website} target="_blank" rel="noreferrer"><ExternalLink aria-hidden="true" /> Website</a> : null}</div>
           <a className="button-link" href={directionsUrl(location)} target="_blank" rel="noreferrer"><MapPin aria-hidden="true" /> Route öffnen</a>
         </section> : null}
-        {(uvIsRecent || forecast.length) ? <section className="weather-card"><p className="eyebrow"><Sun aria-hidden="true" /> Wetter</p>
+        {(uvIsRecent || forecast.length) ? <section className="weather-card" aria-labelledby="weather-heading"><div className="section-heading"><div className="section-icon sunny"><Sun aria-hidden="true" /></div><h2 id="weather-heading">Wetter</h2></div>
           {uvIsRecent && location.uvValue !== null ? <div className="uv-reading"><span>UV {location.uvValue}</span><small>{location.uvDatePretty}{location.uvStationName ? ` · ${location.uvStationName}` : ''}</small></div> : null}
           {forecast.length ? <LocalForecast days={forecast} /> : null}
         </section> : null}
