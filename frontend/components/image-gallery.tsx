@@ -13,7 +13,7 @@ export function ImageGallery({ images, name, city }: { images: LocationImage[]; 
 
   return <>
     <div className="image-gallery">{images.map((image, index) => <button key={image.image} type="button" onClick={() => setSelected(index)} aria-label={`${altFor(image, index)} vergrössern`}>
-      <Image src={image.image} alt={altFor(image, index)} fill sizes="(max-width: 450px) 100vw, (max-width: 760px) 50vw, 24vw" priority={index === 0} />
+      <Image src={image.image} alt={altFor(image, index)} fill sizes="(max-width: 450px) 100vw, (max-width: 760px) 50vw, 24vw" preload={index === 0} />
       {image.text ? <span>{image.text}</span> : null}
     </button>)}</div>
 
