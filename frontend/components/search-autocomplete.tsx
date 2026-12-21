@@ -48,6 +48,7 @@ export function SearchAutocomplete({ suggestions, defaultValue, placeholder }: {
     <Search aria-hidden="true" />
     <Input
       id={`${id}-input`} name="q" type="search" role="combobox" value={value} placeholder={placeholder}
+      toolparamdescription="Place, swimming pool, lake or river to search for, e.g. Zürich, Marzili or Aare. Leave empty to list all readings."
       autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="search"
       aria-autocomplete="list" aria-expanded={expanded} aria-controls={listId} aria-activedescendant={expanded && active >= 0 ? `${id}-option-${active}` : undefined}
       onChange={(event) => { setValue(event.target.value); setOpen(true); setActive(-1); }}

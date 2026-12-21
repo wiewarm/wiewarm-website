@@ -68,3 +68,14 @@ Local weather forecasts use [MeteoSwiss Open Data](https://www.meteoschweiz.admi
 
 The legacy implementation is available in the
 [wiewarm-website repository](https://github.com/wiewarm/wiewarm-website).
+
+## AI agents
+
+- `public/llms.txt` points language models to the public REST API, data
+  downloads and the website's query parameters. Keep it in step with new
+  endpoints or routes.
+- The home page search form carries experimental
+  [WebMCP](https://developer.chrome.com/docs/ai/webmcp/declarative-api)
+  attributes (`toolname`, `tooldescription`, `toolparamdescription`), so
+  browser agents can call it as a tool. Their TypeScript types live in
+  `types/webmcp.d.ts`.

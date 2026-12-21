@@ -1,0 +1,29 @@
+# wiewarm.ch
+
+> Current water temperatures of Swiss public pools, lidos ("Badis"), lakes and rivers, collected since 2001 and updated by the pools themselves. All data is available through a free, public JSON REST API without authentication.
+
+Readings carry a timestamp and are updated at different intervals per location; readings older than seven days are marked as outdated on the website. Temperatures are in degrees Celsius. Data is licensed under CC BY-SA 3.0: credit wiewarm.ch when you reuse it.
+
+## REST API
+
+- [API documentation](https://www.wiewarm.ch/api/doc/index.html): full reference of the wiewarm REST API
+- [All current temperatures](https://www.wiewarm.ch/api/v1/temperature/all_current.json/0): JSON list of the latest reading of every measuring point, with place, pool, postcode, canton and measurement time
+- [All swimming locations](https://www.wiewarm.ch/api/v1/bad.json): JSON list of all pools, lidos and open-water spots
+- Swimming location details: `https://www.wiewarm.ch/api/v1/bad.json/{id}` returns address, opening information, pools with current temperatures and images for one location
+- Temperature history: `https://www.wiewarm.ch/api/v1/bad/{badid}/timeseries.json?days={n}` returns past readings of one location
+
+## Downloads
+
+- [Today's data as XML](https://www.wiewarm.ch/xmlData.php): all current readings of the day
+- [Historical readings as CSV](https://github.com/rc9000/wiewarm-data): all measurements since 2001
+
+## Website
+
+- [Temperature overview](https://wiewarm.ch/): server-rendered table of all current readings. Query parameters: `q` (free-text search for place, pool or water body), `kanton` (two-letter canton code, e.g. `ZH`), `sort` (`ort`, `bad`, `becken`, `temp`, `date`, `plz`, `kanton`), `direction` (`asc`, `desc`), `pageSize` (`10`, `25`, `50`, `all`), `page`. Example: [warmest readings in Zurich](https://wiewarm.ch/?kanton=ZH&sort=temp&direction=desc&pageSize=all)
+- Swimming location pages: `https://wiewarm.ch/bad/{identifier}` with current temperatures, history chart, notices, contact details and a local MeteoSwiss weather forecast
+- [Sitemap](https://wiewarm.ch/sitemap.xml): all swimming location pages
+
+## Optional
+
+- [About wiewarm.ch](https://wiewarm.ch/info): background, third-party apps and how pools can report temperatures; contact info@wiewarm.ch for API usage and extended data rights
+- [Source code](https://github.com/wiewarm/wiewarm-website): open-source website and API
