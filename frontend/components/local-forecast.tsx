@@ -13,7 +13,8 @@ function dayLabel(date: string, index: number): string {
 }
 
 function degrees(value: number | null): string {
-  return value === null ? '–' : `${value.toFixed(0)}°`;
+  // `|| 0` turns -0 (e.g. from -0.3°) into 0°".
+  return value === null ? '–' : `${Number(value.toFixed(0)) || 0}°`;
 }
 
 export function LocalForecast({ days }: { days: DailyForecast[] }) {

@@ -265,6 +265,8 @@ html { scrollbar-gutter: stable; }
 .preformatted a { color: var(--primary); font-weight: 650; text-decoration: underline; }
 .contact-card address { display: grid; gap: .15rem; margin: var(--space-card) 0; font-style: normal; line-height: 1.55; }
 .contact-links { display: grid; gap: var(--space-inner); margin-bottom: var(--space-card); }
+/* Without phone, e-mail or website the address margin alone sets the gap to the route button. */
+.contact-links:empty { display: none; }
 .contact-links a { display: flex; align-items: center; gap: var(--space-tight); color: var(--primary); font-weight: 650; overflow-wrap: anywhere; }
 .contact-links svg { width: 1rem; flex: 0 0 auto; }
 .contact-card .button-link { width: 100%; }
