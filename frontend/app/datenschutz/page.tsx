@@ -27,7 +27,6 @@ export default function PrivacyPage() {
         <div className="section-heading"><span className="section-icon"><Database aria-hidden="true" /></span><h2 id="speicherung"><a className="info-section-link" href="#speicherung">Notwendige Speicherung<LinkIcon aria-hidden="true" /></a></h2></div>
         <p>Wir speichern Deine Cookie-Auswahl im Browser unter <code>wiewarm-consent-v1</code> für 180 Tage. Sie enthält die Entscheidung zur Analyse, eine Versionsnummer und den Ablaufzeitpunkt, keine Besucherkennung. Danach fragen wir erneut.</p>
         <p>Bei einer Anmeldung speichert das Cookie <code>wiewarm_admin</code> die für die API benötigten Zugangsdaten verschlüsselt für höchstens acht Stunden. Es ist nicht durch JavaScript lesbar. Beim Abmelden wird es gelöscht.</p>
-        <p>Von Dir gewählte Designs und Schriftarten werden lokal im Browser gespeichert, bis Du die Browserdaten löschst. Der Schrift-Auswahlmodus gilt für die Browsersitzung. Diese Einstellungen werden nicht an Google gesendet.</p>
       </section>
       <section className="detail-card info-card info-wide" aria-labelledby="analyse">
         <div className="section-heading"><span className="section-icon"><ChartLine aria-hidden="true" /></span><h2 id="analyse"><a className="info-section-link" href="#analyse">Freiwillige Nutzungsanalyse<LinkIcon aria-hidden="true" /></a></h2></div>

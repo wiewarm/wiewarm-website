@@ -35,17 +35,6 @@
   --danger: #fde9e5; --danger-foreground: #a22a14;
 }
 
-/* Font preview, enabled with ?fontselect=true (components/font-selector.tsx). */
-html[data-font='geist'] { --font-body: "Geist Variable", sans-serif; --font-heading-face: "Geist Variable", sans-serif; }
-html[data-font='manrope'] { --font-body: "Manrope Variable", sans-serif; --font-heading-face: "Manrope Variable", sans-serif; }
-html[data-font='dm-sans'] { --font-body: "DM Sans Variable", sans-serif; --font-heading-face: "DM Sans Variable", sans-serif; }
-html[data-font='ibm-plex-sans'] { --font-body: "IBM Plex Sans Variable", sans-serif; --font-heading-face: "IBM Plex Sans Variable", sans-serif; }
-html[data-font='nunito-sans'] { --font-body: "Nunito Sans Variable", sans-serif; --font-heading-face: "Nunito Sans Variable", sans-serif; }
-html[data-font='space-grotesk'] { --font-body: "Space Grotesk Variable", sans-serif; --font-heading-face: "Space Grotesk Variable", sans-serif; }
-html[data-font='bricolage-grotesque'] { --font-body: "Bricolage Grotesque Variable", sans-serif; --font-heading-face: "Bricolage Grotesque Variable", sans-serif; }
-html[data-font='syne'] { --font-body: "Syne Variable", sans-serif; --font-heading-face: "Syne Variable", sans-serif; }
-html[data-font='unbounded'] { --font-body: "Unbounded Variable", sans-serif; --font-heading-face: "Unbounded Variable", sans-serif; }
-html[data-font='fraunces'] { --font-body: "Fraunces Variable", serif; --font-heading-face: "Fraunces Variable", serif; }
 
 /* Design tokens. Use these instead of literal values; extend a scale rather than adding a one-off value. */
 :root {
@@ -113,9 +102,6 @@ html { scrollbar-gutter: stable; }
 @media (forced-colors: active) {
   .brand span { background-image: none; color: LinkText; }
 }
-.header-tools { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: var(--space-inner) var(--space-block); }
-.font-selector { display: flex; align-items: center; gap: var(--space-tight); color: var(--muted-foreground); font-size: var(--fs-note); font-weight: 700; }
-.font-selector select { min-width: 10.5rem; height: 2.35rem; padding: 0 2rem 0 var(--space-inner); border: 1px solid var(--input); border-radius: var(--radius-pill); color: var(--foreground); background: rgb(255 255 255 / .85); font: inherit; cursor: pointer; }
 .page-main { flex: 1; padding-block: var(--page-top) clamp(2rem, 6vw, 5rem); }
 .eyebrow { display: flex; align-items: center; gap: var(--space-tight); margin: 0 0 var(--space-inner); color: var(--primary); font-size: var(--fs-meta); font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
 .eyebrow svg { width: 1.1rem; }
@@ -298,8 +284,7 @@ html { scrollbar-gutter: stable; }
 .site-footer { color: #b6d2dc; background: var(--foreground); }
 
 @media (max-width: 760px) {
-  .site-shell { width: min(100% - 1.2rem, 1180px); }.header-inner { align-items: flex-start; }.header-tools { width: min(15rem, 55vw); align-items: flex-end; flex-direction: column; }.page-main { padding-bottom: var(--space-page); }
-  .font-selector { width: 100%; justify-content: space-between; }.font-selector select { min-width: 0; width: 10rem; }
+  .site-shell { width: min(100% - 1.2rem, 1180px); }.page-main { padding-bottom: var(--space-page); }
   .filter-bar { align-items: stretch; flex-direction: column; }.search-field { min-width: 0; }.canton-filter { width: 100%; }
   /* Basin table as two-line rows like the home table: Becken over Status on the left, Temperatur over Gemessen on the right. */
   .basin-table, .basin-table tbody, .basin-table thead { display: block; }

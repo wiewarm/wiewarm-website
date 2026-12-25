@@ -1,15 +1,6 @@
 export const dynamic = 'force-dynamic';
 import type { Metadata } from 'next';
 import '@fontsource-variable/geist';
-import '@fontsource-variable/manrope';
-import '@fontsource-variable/dm-sans';
-import '@fontsource-variable/ibm-plex-sans';
-import '@fontsource-variable/nunito-sans';
-import '@fontsource-variable/space-grotesk';
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource-variable/syne';
-import '@fontsource-variable/unbounded';
-import '@fontsource-variable/fraunces';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { CookieConsent } from '@/components/cookie-consent';

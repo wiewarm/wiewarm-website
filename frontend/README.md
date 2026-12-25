@@ -47,12 +47,6 @@ npx tsc --noEmit
 npm run build
 ```
 
-## Font selection mode
-
-The local font comparison tool is available at
-[http://localhost:3001/?fontselect=true](http://localhost:3001/?fontselect=true).
-It exists for evaluating alternatives and is not part of the normal interface.
-
 ## Typography decision
 
 At its meeting of **07.10.2026**, the local Font Selection Committee selected
