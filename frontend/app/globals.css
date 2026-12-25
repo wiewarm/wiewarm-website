@@ -170,7 +170,7 @@ html { scrollbar-gutter: stable; }
 .result-bar p { margin: 0; color: var(--muted-foreground); }
 .result-bar strong { color: var(--foreground); }
 .page-size-form { display: flex; align-items: center; gap: var(--space-inner); color: var(--muted-foreground); }
-.temperature-table { min-width: 850px; }
+.temperature-table { min-width: 61.5rem; }
 .temperature-table th { padding-inline: var(--space-card); height: 2.9rem; color: var(--muted-foreground); background: var(--surface-subtle); }
 .temperature-table td { padding: var(--space-block) var(--space-card); font-size: var(--fs-body); }
 .temperature-table tbody tr:hover { background: var(--surface-subtle); }
@@ -191,8 +191,12 @@ html { scrollbar-gutter: stable; }
 @media (min-width: 761px) {
   .temperature-table { table-layout: fixed; }
   .temperature-table td { white-space: normal; overflow-wrap: break-word; hyphens: auto; }
-  .temperature-table th:nth-child(1) { width: 17%; } .temperature-table th:nth-child(2) { width: 19%; } .temperature-table th:nth-child(3) { width: 19%; }
-  .temperature-table th:nth-child(4) { width: 13%; } .temperature-table th:nth-child(5) { width: 14%; } .temperature-table th:nth-child(6) { width: 8%; } .temperature-table th:nth-child(7) { width: 10%; }
+  /* Every column fits its uppercase label, the sort arrow (about 20px) and 2 x 20px padding, measured in Chrome.
+     Short columns get that as a fixed width; Bad and Messstelle a share that still fits at the 61.5rem minimum
+     table width. Ort takes the rest, so it grows most on wide screens. */
+  .temperature-table th:nth-child(2) { width: 19%; } .temperature-table th:nth-child(3) { width: 16%; }
+  .temperature-table th:nth-child(4) { width: 9.75rem; } .temperature-table th:nth-child(5) { width: 10rem; }
+  .temperature-table th:nth-child(6) { width: 5.5rem; } .temperature-table th:nth-child(7) { width: 7.5rem; }
 }
 .table-pagination { padding: var(--space-block); border-top: var(--border-hairline); }
 .pagination-arrow { width: 2rem; height: 2rem; border-radius: var(--radius-pill); color: var(--primary); background: var(--muted); }
