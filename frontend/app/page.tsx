@@ -42,10 +42,7 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Pa
   return <main id="main-content" className="site-shell page-main">
     <ListUrlRecorder url={listQuery ? `/?${listQuery}` : '/'} />
     <section className="finder-card" id="temperaturen" aria-label={`Temperatursuche mit ${rows.length} Messwerten`}>
-      <form key={`search-${toQueryString(query)}`} className="filter-bar" action="/#temperaturen" method="get"
-        toolname="search_water_temperatures"
-        tooldescription="Search current water temperatures of Swiss pools, lakes and rivers on wiewarm.ch. Shows a table with place, pool, measuring point, temperature in °C, measurement time, postcode and canton."
-        toolautosubmit="">
+      <form key={`search-${toQueryString(query)}`} className="filter-bar" action="/#temperaturen" method="get">
         <SearchAutocomplete suggestions={suggestions} defaultValue={query.q} placeholder="Ort, Badi oder Gewässer suchen …" />
         <CantonSelect cantons={cantons} value={query.kanton} />
         <button type="submit" hidden>Suchen</button>

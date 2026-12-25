@@ -74,8 +74,3 @@ The legacy implementation is available in the
 - `public/llms.txt` points language models to the public REST API, data
   downloads and the website's query parameters. Keep it in step with new
   endpoints or routes.
-- The home page search form carries experimental
-  [WebMCP](https://developer.chrome.com/docs/ai/webmcp/declarative-api)
-  attributes (`toolname`, `tooldescription`, `toolparamdescription`), so
-  browser agents can call it as a tool. Their TypeScript types live in
-  `types/webmcp.d.ts`.
