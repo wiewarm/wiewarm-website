@@ -334,7 +334,7 @@ html { scrollbar-gutter: stable; }
 /* Info page */
 .info-intro { margin-bottom: var(--space-page); }
 .info-intro h1 { margin: 0 0 var(--space-tight); font-size: var(--fs-display); line-height: 1.05; letter-spacing: -.05em; }
-.info-intro p:last-child { margin: 0; color: var(--muted-foreground); font-size: var(--fs-lead); }
+.info-intro p:not(.eyebrow) { margin: 0; color: var(--muted-foreground); font-size: var(--fs-lead); }
 /* Multi-column flow instead of a grid: cards of very different heights stack without row gaps (masonry-like).
    A wide card spans both columns and restarts the flow below it. */
 .info-grid { columns: 2; column-gap: var(--space-section); }
@@ -342,6 +342,8 @@ html { scrollbar-gutter: stable; }
 .info-grid > :last-child { margin-bottom: 0; }
 /* The browser drops a card's bottom margin where the column ends, so the spanning card brings its own top gap. */
 .info-wide { column-span: all; margin-top: var(--space-section); }
+/* Two spanning cards in a row: the first one's bottom margin is the gap already. */
+.info-wide + .info-wide { margin-top: 0; }
 .info-card { line-height: 1.6; }
 .info-card h2 { scroll-margin-top: var(--space-section); }
 .info-card h3 { margin: var(--space-card) 0 var(--space-icon); font-size: var(--fs-body); font-weight: 700; }
@@ -351,6 +353,8 @@ html { scrollbar-gutter: stable; }
 .info-card > :last-child { margin-bottom: 0; }
 .info-card a { color: var(--primary); font-weight: 600; }
 .info-card .info-section-link { color: inherit; font-weight: inherit; }
+/* The "Cookie-Einstellungen" button inside running text reads like the links around it. */
+:is(.info-intro, .info-card) .cookie-settings-link { color: var(--primary); font-weight: 600; }
 /* Sized in em so the anchor icon scales with its heading. The diagonal chain fills its box, so it stays a bit
    smaller than the text to match the letters' weight. */
 .info-section-link svg { display: inline-block; width: .85em; height: .85em; margin-left: .35em; vertical-align: -.1em; color: color-mix(in oklab, var(--muted-foreground) 60%, white); transition: color .15s; }
