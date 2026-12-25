@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useMemo, useRef, useState } from 'react';
-import { Search } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 
 const maxSuggestions = 8;
@@ -23,6 +23,14 @@ function findSuggestions(suggestions: string[], value: string): string[] {
   return [...prefix, ...word, ...inner].slice(0, maxSuggestions);
 }
 
+/** Marks the part of a suggestion that matches the typed text, the same match findSuggestions() uses. */
+function highlightMatch(suggestion: string, value: string) {
+  const query = normalize(value.trim());
+  const index = query ? normalize(suggestion).indexOf(query) : -1;
+  if (index < 0) return suggestion;
+  return <>{suggestion.slice(0, index)}<mark>{suggestion.slice(index, index + query.length)}</mark>{suggestion.slice(index + query.length)}</>;
+}
+
 export function SearchAutocomplete({ suggestions, defaultValue, placeholder }: { suggestions: string[]; defaultValue: string; placeholder: string }) {
   const id = useId();
   const listId = `${id}-list`;
@@ -32,6 +40,17 @@ export function SearchAutocomplete({ suggestions, defaultValue, placeholder }: {
   const [active, setActive] = useState(-1);
   const matches = useMemo(() => findSuggestions(suggestions, value), [suggestions, value]);
   const expanded = open && matches.length > 0 && !(matches.length === 1 && matches[0] === value);
+
+  const clear = () => {
+    const input = rootRef.current?.querySelector('input');
+    setValue('');
+    setActive(-1);
+    if (!input) return;
+    input.value = '';
+    input.focus();
+    // A submitted search filters the table: clearing it shows all results again. Other filters stay.
+    if (defaultValue) input.form?.requestSubmit();
+  };
 
   const select = (suggestion: string) => {
     const input = rootRef.current?.querySelector('input');
@@ -61,9 +80,11 @@ export function SearchAutocomplete({ suggestions, defaultValue, placeholder }: {
         else if (event.key === 'Enter' && active >= 0) { event.preventDefault(); select(matches[active]); }
       }}
     />
+    {/* Replaces the browser's own clear button, which looks different in every browser. */}
+    {value ? <button type="button" className="search-clear" aria-label="Suche leeren" onMouseDown={(event) => event.preventDefault()} onClick={clear}><X aria-hidden="true" /></button> : null}
     <ul id={listId} role="listbox" className="search-suggestions" hidden={!expanded} onMouseDown={(event) => event.preventDefault()}>
       {matches.map((suggestion, index) => <li key={suggestion} id={`${id}-option-${index}`} role="option" aria-selected={index === active} onClick={() => select(suggestion)}>
-        {suggestion}
+        <span>{highlightMatch(suggestion, value)}</span>
       </li>)}
     </ul>
   </div>;

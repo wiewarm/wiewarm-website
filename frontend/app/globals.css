@@ -120,8 +120,13 @@ html { scrollbar-gutter: stable; }
 .finder-card { overflow: hidden; border: var(--border-faint); border-radius: var(--radius-panel); background: var(--card); box-shadow: var(--shadow-card-lg); }
 .filter-bar { display: flex; align-items: center; gap: var(--space-inner); padding: var(--space-card); border-bottom: var(--border-hairline); background: var(--card); }
 .search-field { position: relative; flex: 1; min-width: 14rem; }
-.search-field svg { position: absolute; left: var(--space-block); top: 50%; transform: translateY(-50%); width: 1.1rem; height: 1.1rem; z-index: 1; color: var(--primary); }
+.search-field > svg { position: absolute; left: var(--space-block); top: 50%; transform: translateY(-50%); width: 1.1rem; height: 1.1rem; z-index: 1; color: var(--primary); }
 .search-field input { display: block; height: 3.2rem; padding-left: calc(var(--space-block) + 1.1rem + var(--space-inner)); border: 1px solid transparent; border-radius: var(--radius-pill); color: var(--foreground); background: var(--muted); font-size: var(--fs-body); }
+.search-field input { padding-right: calc(var(--space-tight) * 2 + 2.25rem); }
+.search-field input::-webkit-search-cancel-button { appearance: none; display: none; }
+.search-clear { position: absolute; top: 50%; right: var(--space-tight); z-index: 1; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 0; border-radius: 50%; color: var(--primary); background: transparent; cursor: pointer; transform: translateY(-50%); transition: background .15s; }
+.search-clear:hover { background: var(--secondary); }
+.search-clear svg { width: 1rem; height: 1rem; }
 .search-field input:focus-visible { border-color: var(--primary); background: var(--card); box-shadow: var(--focus-halo); outline: 0; }
 /* Shared look for the library Select: same inset before the text and after the chevron. */
 [data-slot='select-trigger'] { height: 2.5rem; gap: var(--space-icon); padding: 0 var(--space-block); border: 1px solid transparent; border-radius: var(--radius-pill); color: var(--foreground); background: var(--muted); font-size: var(--fs-body); cursor: pointer; transition: background-color .15s, border-color .15s, box-shadow .15s; }
@@ -136,18 +141,31 @@ html { scrollbar-gutter: stable; }
 :is([data-slot='input'], [data-slot='textarea'], .admin-select):focus-visible { border-color: var(--primary); background: var(--card); box-shadow: var(--focus-halo); outline: 0; }
 :is([data-slot='input'], [data-slot='textarea'])::placeholder { color: var(--muted-foreground); }
 [data-slot='select-content'] { padding: var(--spacing); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+/* Thin, tinted scrollbars in dropdowns and scrolling tables instead of the bulky system one. Chromium and Safari
+   draw them from ::-webkit-scrollbar: no arrow buttons, and the track keeps clear of the rounded corners. Chromium
+   ignores those styles once scrollbar-width or scrollbar-color is set, so the standard properties are Firefox only. */
+@supports not selector(::-webkit-scrollbar) {
+  :is([data-slot='select-content'], .search-suggestions, [data-slot='table-container']) { scrollbar-width: thin; scrollbar-color: var(--input) transparent; }
+}
+:is([data-slot='select-content'], .search-suggestions, [data-slot='table-container'])::-webkit-scrollbar { width: .5rem; height: .5rem; }
+:is([data-slot='select-content'], .search-suggestions, [data-slot='table-container'])::-webkit-scrollbar-thumb { border-radius: var(--radius-pill); background: var(--input); }
+:is([data-slot='select-content'], .search-suggestions, [data-slot='table-container'])::-webkit-scrollbar-track { background: transparent; }
+:is([data-slot='select-content'], .search-suggestions)::-webkit-scrollbar-track { margin: var(--space-tight) 0; }
+[data-slot='table-container']::-webkit-scrollbar-track { margin: 0 var(--radius-panel); }
 [data-slot='select-item'] { min-height: 2.4rem; padding: var(--space-tight) calc(var(--spacing) * 9) var(--space-tight) var(--space-inner); border-radius: var(--radius-box); font-size: var(--fs-body); cursor: pointer; }
 [data-slot='select-item'][data-highlighted] { color: var(--secondary-foreground); background: var(--secondary); }
 [data-slot='select-item'] > * { color: inherit; }
 [data-slot='select-item'][data-selected] { font-weight: 650; }
 [data-slot='select-item'] svg { color: var(--primary); }
-.canton-filter { flex: none; width: 11rem; height: 3.2rem; }
-.page-size-select { min-width: 6rem; }
+.canton-filter { flex: none; width: 10rem; height: 3.2rem; }
 .outdated-reading { display: block; margin-top: var(--spacing); color: #a3470f; font-size: var(--fs-note); font-weight: 600; }
-.search-suggestions { position: absolute; z-index: 30; top: calc(100% + var(--space-icon)); right: 0; left: 0; max-height: min(18rem, 50dvh); margin: 0; padding: var(--space-icon); overflow-y: auto; overscroll-behavior: contain; list-style: none; border: var(--border-hairline); border-radius: var(--radius-box); color: var(--popover-foreground); background: var(--popover); box-shadow: 0 18px 40px rgb(0 0 0 / .18); }
+.search-suggestions { position: absolute; z-index: 30; top: calc(100% + var(--space-icon)); right: 0; left: 0; max-height: min(18rem, 50dvh); margin: 0; padding: var(--spacing); overflow-y: auto; overscroll-behavior: contain; list-style: none; border-radius: var(--radius-card); color: var(--popover-foreground); background: var(--popover); box-shadow: var(--shadow-card); }
 .search-suggestions[hidden] { display: none; }
-.search-suggestions li { display: flex; align-items: center; min-height: 2.75rem; padding: var(--space-tight) var(--space-inner); border-radius: var(--radius-control); font-size: var(--fs-body); text-align: left; cursor: pointer; }
-.search-suggestions li:hover, .search-suggestions li[aria-selected=true] { background: var(--muted); }
+/* The typed part of each suggestion, bold like in common search fields. */
+.search-suggestions mark { color: inherit; background: none; font-weight: 700; }
+.search-suggestions li { display: flex; align-items: center; min-height: 2.75rem; padding: var(--space-tight) var(--space-inner); border-radius: var(--radius-box); font-size: var(--fs-body); text-align: left; cursor: pointer; }
+/* Same highlight as the select items, so all dropdowns read alike. */
+.search-suggestions li:hover, .search-suggestions li[aria-selected=true] { color: var(--secondary-foreground); background: var(--secondary); }
 .result-bar { display: flex; font-size: var(--fs-body); align-items: center; justify-content: space-between; gap: var(--space-block); min-height: 4.4rem; padding: var(--space-inner) var(--space-card); }
 .result-bar p { margin: 0; color: var(--muted-foreground); }
 .result-bar strong { color: var(--foreground); }
@@ -287,7 +305,6 @@ html { scrollbar-gutter: stable; }
   .basin-table :is(th, td):nth-child(2) { grid-row: 1; grid-column: 2; justify-self: end; }
   .basin-table :is(th, td):nth-child(3) { grid-row: 2; grid-column: 1; justify-self: start; }
   .basin-table :is(th, td):nth-child(4) { grid-row: 2; grid-column: 2; justify-self: end; text-align: right; color: var(--muted-foreground); font-size: var(--fs-note); white-space: nowrap; }
-  .page-size-form { flex-wrap: wrap; }
   .detail-layout, .detail-primary { grid-template-columns: minmax(0, 1fr); }.detail-sidebar { position: static; }
   .notice-list article { grid-template-columns: 1fr; gap: var(--space-icon); }
   .image-gallery button { flex-basis: calc((100% - var(--space-inner)) / 2); }
@@ -463,5 +480,7 @@ html { scrollbar-gutter: stable; }
 .skip-link { position: fixed; z-index: 100; top: var(--space-tight); left: var(--space-block); padding: var(--space-inner) var(--space-block); transform: translateY(-160%); border-radius: var(--radius-tag); background: var(--foreground); color: var(--background); }
 .skip-link:focus { transform: translateY(0); }
 .result-summary { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-inner); }
-.clear-filters { display: inline-flex; align-items: center; gap: var(--space-icon); font-size: var(--fs-note); color: var(--primary); }
-.clear-filters svg { width: .85rem; height: .85rem; }
+/* A small chip: clearly a control, lighter than the search. min-height keeps the 24px target size (WCAG 2.2). */
+.clear-filters { display: inline-flex; align-items: center; gap: var(--space-icon); min-height: 1.75rem; padding: 0 var(--space-inner) 0 var(--space-tight); border-radius: var(--radius-pill); color: var(--primary); background: var(--secondary); font-size: var(--fs-small); font-weight: 600; text-decoration: none; transition: background .15s; }
+.clear-filters:hover { background: color-mix(in oklch, var(--secondary), var(--primary) 12%); }
+.clear-filters svg { width: .9rem; height: .9rem; }
