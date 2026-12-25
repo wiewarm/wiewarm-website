@@ -374,7 +374,9 @@ html { scrollbar-gutter: stable; }
 .external-anchor { display: inline-flex; align-items: center; justify-self: start; gap: var(--space-icon); }
 .external-anchor svg { width: .85em; height: .85em; flex: 0 0 auto; }
 @media (max-width: 760px) {
-  .info-grid { columns: 1; }
+  /* One column needs no masonry flow: a grid gap keeps every gap equal, also around the wide cards. */
+  .info-grid { display: grid; gap: var(--space-section); columns: auto; }
+  .info-grid > *, .info-grid > .info-wide { margin: 0; }
   .info-apps { grid-template-columns: minmax(0, 1fr); }
 }
 
