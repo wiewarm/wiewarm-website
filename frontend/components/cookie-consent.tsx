@@ -26,6 +26,27 @@ export function CookieConsent({ measurementId, children }: { measurementId: stri
   const path = usePathname();
   const bannerRef = useRef<HTMLElement>(null);
   const [bannerHeight, setBannerHeight] = useState(0);
+  // Set when the banner is opened from a "Cookie-Einstellungen" button: focus moves into the banner and back on close.
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+
+  function openSettings() {
+    returnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    // Already open (first visit): the effect below does not run again, so focus the banner here.
+    if (open) bannerRef.current?.focus();
+    setOpen(true);
+  }
+
+  function close() {
+    setOpen(false);
+    const target = returnFocusRef.current;
+    returnFocusRef.current = null;
+    // Wait until the banner has left the DOM, so focus does not stay on a removed button.
+    if (target) requestAnimationFrame(() => { if (target.isConnected) target.focus(); });
+  }
+
+  useEffect(() => {
+    if (open && returnFocusRef.current) bannerRef.current?.focus();
+  }, [open]);
 
   useEffect(() => {
     if (!open || !bannerRef.current) return;
@@ -90,16 +111,14 @@ export function CookieConsent({ measurementId, children }: { measurementId: stri
       }
     }
     setConsent(next);
-    setOpen(false);
+    close();
     setError('');
     if (!analytics && stopAnalytics()) window.location.reload();
   }
 
-  return <ConsentContext.Provider value={() => setOpen(true)}>
-    {children}
-    {open && <>
-      <div aria-hidden="true" style={{ height: bannerHeight }} />
-      <section ref={bannerRef} className="cookie-banner" aria-labelledby="cookie-banner-title">
+  return <ConsentContext.Provider value={openSettings}>
+    {/* First in the DOM so keyboard and screen reader users reach it before the page; CSS keeps it at the bottom. */}
+    {open && <section ref={bannerRef} className="cookie-banner" aria-labelledby="cookie-banner-title" tabIndex={-1}>
         <div className="site-shell cookie-banner-inner">
           <div className="cookie-banner-copy">
             <h2 id="cookie-banner-title">Cookies und Datenschutz</h2>
@@ -114,12 +133,14 @@ export function CookieConsent({ measurementId, children }: { measurementId: stri
           <div className="cookie-banner-controls">
             <div className="cookie-banner-actions">
               <button type="button" onClick={() => choose(false)}>Nur notwendige</button>
-              {measurementId && <button type="button" onClick={() => choose(true)}>Alle</button>}
+              {measurementId && <button type="button" onClick={() => choose(true)}>Alle akzeptieren</button>}
             </div>
-            <button type="button" className="cookie-settings-link" onClick={() => setOpen(false)}>Ohne Änderung schliessen</button>
+            <button type="button" className="cookie-settings-link" onClick={close}>Ohne Änderung schliessen</button>
           </div>
         </div>
-      </section>
-    </>}
+      </section>}
+    {children}
+    {/* Reserves the banner height at the page end, so the fixed banner never covers the footer. */}
+    {open && <div aria-hidden="true" style={{ height: bannerHeight }} />}
   </ConsentContext.Provider>;
 }
