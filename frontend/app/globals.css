@@ -73,11 +73,13 @@
 .page-frame {
   /* Vertical centre of the sun; the header centres its controls on it. */
   --sun-y: 3rem;
+  /* Side margin of .site-shell; the sun's right edge lines up with the card content inside it. */
+  --shell-gap: max(1rem, 50% - 590px);
   position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 100vh; overflow-x: clip;
   background:
     /* Warm glow fades out before the waves start (about 6.7rem from the top), so they never cut it off.
-       On narrow screens the sun keeps a .6rem gap to the right edge instead of being clipped. */
-    radial-gradient(circle at min(92%, 100% - 3.2rem) var(--sun-y), rgb(255 196 98 / .85) 0 2.6rem, rgb(255 228 175 / .5) 2.65rem, rgb(255 236 200 / .15) 3.4rem, transparent 4.2rem),
+       2.6rem is the sun's radius. */
+    radial-gradient(circle at calc(100% - var(--shell-gap) - var(--space-card) - 2.6rem) var(--sun-y), rgb(255 196 98 / .85) 0 2.6rem, rgb(255 228 175 / .5) 2.65rem, rgb(255 236 200 / .15) 3.4rem, transparent 4.2rem),
     /* Reaches --background where the waves end (5.6rem + 5.5rem), so no straight edge shows below them. */
     linear-gradient(180deg, #bfe6f2 0, #dff3f8 7rem, var(--background) 11.1rem),
     var(--background);
@@ -95,14 +97,15 @@ html { scrollbar-gutter: stable; }
 .site-shell { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; }
 .site-header { padding: calc(var(--sun-y) - var(--control-size) / 2) 0 var(--space-block); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-section); }
-.brand { color: var(--primary); font-family: var(--font-heading-face); font-weight: 800; font-size: 1.4rem; text-decoration: none; letter-spacing: -.045em; text-box: trim-both ex alphabetic; }
+/* Centred on the x-height, then 1px lower to balance the ascenders of "i" and "h". */
+.brand { color: var(--primary); font-family: var(--font-heading-face); font-weight: 800; font-size: 1.4rem; text-decoration: none; letter-spacing: -.045em; text-box: trim-both ex alphabetic; position: relative; top: 1px; }
 @supports (background-clip: text) {
   .brand span { background-image: linear-gradient(90deg, var(--primary), var(--foreground)); background-clip: text; color: transparent; }
 }
 @media (forced-colors: active) {
   .brand span { background-image: none; color: LinkText; }
 }
-.page-main { flex: 1; padding-block: var(--page-top) clamp(2rem, 6vw, 5rem); }
+.page-main { flex: 1; padding-block: 1rem clamp(2rem, 6vw, 5rem); }
 .eyebrow { display: flex; align-items: center; gap: var(--space-tight); margin: 0 0 var(--space-inner); color: var(--primary); font-size: var(--fs-meta); font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
 .eyebrow svg { width: 1.1rem; }
 .finder-card { overflow: hidden; border: var(--border-faint); border-radius: var(--radius-panel); background: var(--card); box-shadow: var(--shadow-card-lg); }
@@ -286,6 +289,7 @@ html { scrollbar-gutter: stable; }
 .site-footer { color: #b6d2dc; background: var(--foreground); }
 
 @media (max-width: 760px) {
+  .page-frame { --shell-gap: .6rem; }
   .site-shell { width: min(100% - 1.2rem, 1180px); }.page-main { padding-bottom: var(--space-page); }
   .filter-bar { align-items: stretch; flex-direction: column; }.search-field { min-width: 0; }.canton-filter { width: 100%; }
   /* Basin table as two-line rows like the home table: Becken over Status on the left, Temperatur over Gemessen on the right. */
@@ -320,9 +324,12 @@ html { scrollbar-gutter: stable; }
 @media (max-width: 450px) { .image-gallery button { flex-basis: 100%; } }
 
 /* Site menu: slide-in drawer opened by the hamburger button. */
-.menu-button, .menu-close { flex: none; display: inline-grid; place-items: center; width: var(--control-size); height: var(--control-size); padding: 0; border: var(--border-hairline); border-radius: 50%; color: var(--primary); background: rgb(255 255 255 / .85); cursor: pointer; transition: background .15s, transform .15s; }
-.menu-button:hover, .menu-close:hover { background: var(--secondary); }
-.menu-button svg, .menu-close svg { width: 1.35rem; height: 1.35rem; }
+.menu-button, .menu-close { flex: none; display: inline-grid; place-items: center; width: var(--control-size); height: var(--control-size); padding: 0; border-radius: 50%; color: var(--primary); cursor: pointer; transition: background .15s, transform .15s; }
+.menu-close:hover { background: var(--secondary); }
+/* Pulls the lines of the icon onto the card's content edge: card inset minus the empty space around them in the button. */
+.menu-button { margin-left: calc(var(--space-card) - .775rem); }
+.menu-button svg { width: 1.6rem; height: 1.6rem; transition: color .15s; }
+.menu-button:hover svg { color: var(--foreground); }
 .menu-panel { width: min(22rem, 88vw) !important; padding: var(--space-block) var(--space-block) var(--space-section); border-right: 0; background: var(--popover) !important; box-shadow: 0 0 60px rgb(11 42 60 / .35) !important; transition-duration: .25s; transition-timing-function: ease-out; }
 /* Uses the Sheet's Base UI start/end states: slide in fully instead of fading over the last 2.5rem. */
 .menu-panel:is([data-starting-style], [data-ending-style]) { translate: -100% 0; opacity: 1; }
