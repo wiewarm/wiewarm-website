@@ -20,7 +20,6 @@ export function CookieSettingsButton({ className = 'cookie-settings-link' }: { c
 
 export function CookieConsent({ measurementId, children }: { measurementId: string; children: ReactNode }) {
   const [consent, setConsent] = useState<Consent | null>(null);
-  const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
   const [error, setError] = useState('');
   const path = usePathname();
@@ -59,46 +58,25 @@ export function CookieConsent({ measurementId, children }: { measurementId: stri
     function sync() {
       const saved = readConsent();
       setConsent(saved);
-      setReady(true);
       if (!saved) setOpen(true);
       if (!saved?.analytics && stopAnalytics()) window.location.reload();
     }
+    // Another tab changed or revoked the choice. Changes in this tab go through choose().
     function storage(event: StorageEvent) { if (event.key === CONSENT_KEY || event.key === null) sync(); }
     sync();
     window.addEventListener('storage', storage);
-    window.addEventListener('focus', sync);
-    return () => {
-      window.removeEventListener('storage', storage);
-      window.removeEventListener('focus', sync);
-    };
+    return () => window.removeEventListener('storage', storage);
   }, []);
 
+  // parseConsent() already drops an expired choice, so this only needs the current one.
   useEffect(() => {
-    if (!consent) return;
-    const expiresAt = consent.expiresAt;
-    let timer: number;
-    function expire() {
-      if (expiresAt > Date.now()) {
-        timer = window.setTimeout(expire, Math.min(expiresAt - Date.now(), 2_147_483_647));
-        return;
-      }
-      setConsent(null);
-      setOpen(true);
-      if (stopAnalytics()) window.location.reload();
-    }
-    expire();
-    return () => window.clearTimeout(timer);
-  }, [consent]);
-
-  useEffect(() => {
-    if (!ready) return;
-    if (isPrivatePath(path) || !measurementId || !consent?.analytics || consent.expiresAt <= Date.now()) {
+    if (isPrivatePath(path) || !measurementId || !consent?.analytics) {
       if (stopAnalytics()) window.location.reload();
       return;
     }
     startAnalytics(measurementId);
     trackPage(path);
-  }, [consent, measurementId, path, ready]);
+  }, [consent, measurementId, path]);
 
   function choose(analytics: boolean) {
     const next: Consent = { version: 1, analytics, expiresAt: Date.now() + CONSENT_SECONDS * 1000 };
