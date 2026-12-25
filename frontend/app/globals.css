@@ -189,6 +189,7 @@ html { scrollbar-gutter: stable; }
 .empty-state svg, .error-card > svg { width: 2.8rem; height: 2.8rem; color: var(--primary); margin-bottom: var(--space-block); }
 .empty-state h2 { margin: 0; font-size: var(--fs-h2); }
 .empty-state p, .error-card > p:not(.eyebrow) { color: var(--muted-foreground); }
+.error-card > p:not(.eyebrow) { max-width: 46ch; margin: var(--space-block) 0 var(--space-section); }
 .error-card { max-width: 700px; margin: var(--space-page) auto; border-radius: var(--radius-panel); }
 .error-card h1 { margin: 0; max-width: 760px; font-size: var(--fs-display); line-height: .98; letter-spacing: -.065em; }
 /* Primary action: flat lake blue, no gradient or glow. Also on shadcn <Button>, whose fixed height and border it resets. */

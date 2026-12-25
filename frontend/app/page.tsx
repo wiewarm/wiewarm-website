@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowDown, ArrowRight, ArrowUp, ChevronLeft, ChevronRight, Search, ThermometerSun, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUp, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { PageSizeSelect } from '@/components/page-size-select';
 import { SearchAutocomplete } from '@/components/search-autocomplete';
 import { Pagination, PaginationContent, PaginationItem, PaginationLink } from '@/components/ui/pagination';
@@ -24,13 +24,8 @@ function SortLink({ column, query }: { column: SortColumn; query: TemperatureQue
 
 export default async function Home({ searchParams }: { searchParams?: Promise<Params> }) {
   const query = parseTemperatureQuery((await searchParams) ?? {});
-  let rows;
-  try {
-    rows = await getCurrentTemperatures();
-  } catch (error) {
-    console.error('Could not load current temperatures', error);
-    return <TemperatureError />;
-  }
+  // On failure app/error.tsx takes over; its retry() re-fetches this URL, so search and filters stay.
+  const rows = await getCurrentTemperatures();
 
   const filtered = filterAndSortTemperatures(rows, query);
   const resultLabel = filtered.length === 1 ? 'Eintrag' : 'Einträge';
@@ -84,12 +79,4 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Pa
       </PaginationContent></Pagination> : null}
     </section>
   </main>;
-}
-
-function TemperatureError() {
-  return <main id="main-content" className="site-shell page-main"><section className="error-card"><ThermometerSun aria-hidden="true" />
-    <p className="eyebrow">Kurze Abkühlung</p><h1>Temperaturen gerade nicht erreichbar</h1>
-    <p>Die aktuellen Messwerte konnten nicht geladen werden. Bitte versuche es in einem Moment erneut.</p>
-    <Link className="button-link" href="/">Erneut versuchen</Link>
-  </section></main>;
 }
