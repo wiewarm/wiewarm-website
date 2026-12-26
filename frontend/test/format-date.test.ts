@@ -7,6 +7,10 @@ describe('formatReadingDate', () => {
     expect(formatReadingDate('', '2009-08-14')).toBe('14.08.09');
   });
 
+  it('adds heute to time-only labels', () => {
+    expect(formatReadingDate('12:59', '2026-12-26T12:59:00')).toBe('heute, 12:59');
+  });
+
   it('keeps the API label for same-day readings and unparsable dates', () => {
     expect(formatReadingDate('heute, 14:30', '2026-12-21T14:30:00')).toBe('heute, 14:30');
     expect(formatReadingDate('gestern', '')).toBe('gestern');
