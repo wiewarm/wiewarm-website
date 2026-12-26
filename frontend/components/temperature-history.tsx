@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from 'react';
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts';
-import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
+import { formatTemperature } from '@/lib/format-temperature';
 import {
   DEFAULT_RANGE_DAYS,
   RANGE_OPTIONS,
@@ -11,11 +12,13 @@ import {
   formatShortDate,
   hasReadings,
   sliceRange,
+  summarizeReadings,
   type RangeDays,
   type TemperatureTimeseries,
 } from '@/lib/timeseries';
 
-const COLORS = ['#006c78', '#e4411c', '#c99a00', '#3f9b4a', '#7b4bb7', '#2a7fd4', '#d6338a', '#6b7b80'];
+// Defined as --chart-1 to --chart-8 in globals.css.
+const COLORS = Array.from({ length: 8 }, (_, index) => `var(--chart-${index + 1})`);
 
 const round1 = (value: number | null) => (value === null ? null : Math.round(value * 10) / 10);
 
@@ -34,6 +37,8 @@ export function TemperatureHistory({ series, mainPoolIds }: { series: Temperatur
     [visiblePoints, selected],
   );
   const shownPools = pools.filter((pool) => selected.includes(pool.beckenid));
+  const summaries = shownPools.map((pool) => ({ ...pool, readings: summarizeReadings(visiblePoints, pool.beckenid) }));
+  const missingPools = summaries.filter((pool) => !pool.readings);
   const first = visiblePoints[0]?.date;
   const last = visiblePoints.at(-1)?.date;
 
@@ -63,18 +68,23 @@ export function TemperatureHistory({ series, mainPoolIds }: { series: Temperatur
       : !hasReadings(visiblePoints, selected)
         ? <p className="muted-copy history-empty">Keine Messwerte im gewählten Zeitraum.</p>
         : <>
-          <p className="sr-only">Temperaturverlauf der Becken {shownPools.map((pool) => pool.name).join(', ')}.</p>
+          <ul className="sr-only" aria-label="Zusammenfassung des Temperaturverlaufs">
+            {summaries.map(({ beckenid, name, readings }) => readings ? <li key={beckenid}>{name}: tiefster Wert {formatTemperature(readings.min)}, höchster Wert {formatTemperature(readings.max)}, letzter Wert {formatTemperature(readings.last)} am {formatLongDate(readings.lastDate)}.</li> : null)}
+          </ul>
           <ChartContainer config={config} className="history-chart">
             <LineChart data={chartData} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
               <CartesianGrid vertical={false} />
-              <XAxis dataKey="date" tickFormatter={formatShortDate} tickMargin={8} minTickGap={24} />
-              <YAxis unit="°" width={44} domain={['auto', 'auto']} allowDecimals={false} tickMargin={4} />
-              <ChartTooltip content={<ChartTooltipContent labelFormatter={(value) => formatLongDate(String(value))} />} />
-              {shownPools.length > 1 ? <ChartLegend content={<ChartLegendContent />} /> : null}
+              <XAxis dataKey="date" tickFormatter={formatShortDate} tickMargin={8} minTickGap={24} axisLine={false} tickLine={false} />
+              <YAxis unit="°" width={44} domain={['auto', 'auto']} allowDecimals={false} tickMargin={4} axisLine={false} tickLine={false} />
+              <ChartTooltip content={<ChartTooltipContent className="history-tooltip" labelFormatter={(value) => formatLongDate(String(value))} />} />
               {shownPools.map((pool) => <Line key={pool.beckenid} dataKey={pool.beckenid} name={pool.name} stroke={`var(--color-${pool.beckenid})`} strokeWidth={2.5} dot={{ r: 2 }} activeDot={{ r: 5 }} connectNulls={false} isAnimationActive={false} />)}
             </LineChart>
           </ChartContainer>
-          <p className="history-note">Tagesdurchschnitt in °C{first && last ? ` · ${formatLongDate(first)} bis ${formatLongDate(last)}` : ''}. Lücken bedeuten: keine Messung an diesem Tag.</p>
+          <div>
+            {/* Always rendered, so screen readers announce changes when the range or pools change. */}
+            <output className="history-missing">{missingPools.length ? `${missingPools.map((pool) => pool.name).join(', ')}: keine Messwerte in diesem Zeitraum.` : ''}</output>
+            <p className="history-note">Tagesdurchschnitt in °C{first && last ? ` · ${formatLongDate(first)} bis ${formatLongDate(last)}` : ''}. Lücken bedeuten: keine Messung an diesem Tag.</p>
+          </div>
         </>}
   </div>;
 }

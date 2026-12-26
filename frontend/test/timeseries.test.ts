@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { defaultPoolIds, hasReadings, sliceRange, type TimeseriesPoint } from '@/lib/timeseries';
+import { defaultPoolIds, hasReadings, sliceRange, summarizeReadings, type TimeseriesPoint } from '@/lib/timeseries';
 import { getTemperatureTimeseries } from '@/lib/wiewarm-api';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -25,6 +25,13 @@ describe('timeseries helpers', () => {
     expect(hasReadings(points, ['1'])).toBe(true);
     expect(hasReadings(points, ['2'])).toBe(false);
     expect(hasReadings([], ['1'])).toBe(false);
+  });
+
+  it('summarizes the readings of a pool and skips gaps', () => {
+    const series: TimeseriesPoint[] = [21, 0, 24.4, null].map((value, index) => ({ date: `d${index}`, temperatures: { '1': value, '2': null } }));
+    expect(summarizeReadings(series, '1')).toEqual({ min: 0, max: 24.4, last: 24.4, lastDate: 'd2' });
+    expect(summarizeReadings(series, '2')).toBeNull();
+    expect(summarizeReadings(series, '99')).toBeNull();
   });
 });
 

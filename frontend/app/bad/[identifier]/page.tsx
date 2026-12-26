@@ -135,7 +135,7 @@ async function HistorySection({ location }: { location: SwimmingLocationDetail }
   });
   if (!series || !series.pools.length || !series.points.length) return null;
   return <section className="detail-card history-card" aria-labelledby="history-heading">
-    <div className="section-heading"><div className="section-icon"><ChartLine aria-hidden="true" /></div><div><p>Verlauf</p><h2 id="history-heading">Temperaturverlauf</h2></div></div>
+    <div className="section-heading"><div className="section-icon"><ChartLine aria-hidden="true" /></div><h2 id="history-heading">Temperaturverlauf</h2></div>
     <TemperatureHistory series={series} mainPoolIds={location.basins.filter((basin) => basin.isMain).map((basin) => basin.beckenid)} />
   </section>;
 }

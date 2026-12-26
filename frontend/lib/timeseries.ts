@@ -33,6 +33,25 @@ export function hasReadings(points: TimeseriesPoint[], poolIds: string[]): boole
   return points.some((point) => poolIds.some((id) => point.temperatures[id] != null));
 }
 
+export interface ReadingSummary {
+  min: number;
+  max: number;
+  last: number;
+  lastDate: string;
+}
+
+/** Lowest, highest and latest reading of a pool, or null when it has none in the given points. */
+export function summarizeReadings(points: TimeseriesPoint[], poolId: string): ReadingSummary | null {
+  const readings = points.flatMap(({ date, temperatures }) => {
+    const value = temperatures[poolId];
+    return value == null ? [] : [{ date, value }];
+  });
+  const latest = readings.at(-1);
+  if (!latest) return null;
+  const values = readings.map((reading) => reading.value);
+  return { min: Math.min(...values), max: Math.max(...values), last: latest.value, lastDate: latest.date };
+}
+
 export function formatShortDate(isoDate: string): string {
   const [, month, day] = isoDate.split('-');
   return month && day ? `${day}.${month}.` : isoDate;
