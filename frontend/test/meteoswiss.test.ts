@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { buildForecasts, parseDailyValues, parsePostalPoints } from '@/lib/meteoswiss';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { buildForecasts, fetchText, parseDailyValues, parsePostalPoints } from '@/lib/meteoswiss';
 import { describeWeatherSymbol } from '@/lib/weather-symbols';
 
 const META = [
@@ -32,6 +32,41 @@ describe('parseDailyValues and buildForecasts', () => {
       { date: '2026-11-11', minTemp: 3.7, maxTemp: 8.3, precipitationMm: 0.3, symbol: 6 },
       { date: '2026-11-12', minTemp: null, maxTemp: 9, precipitationMm: null, symbol: 17 },
     ]);
+  });
+});
+
+describe('fetchText', () => {
+  beforeEach(() => { vi.useFakeTimers(); });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('retries dropped connections after a delay', async () => {
+    const fetchMock = vi.fn().mockRejectedValueOnce(new TypeError('fetch failed')).mockResolvedValueOnce(new Response('ok'));
+    vi.stubGlobal('fetch', fetchMock);
+    const result = fetchText('https://example.test/a.csv');
+    await vi.advanceTimersByTimeAsync(200);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(300);
+    await expect(result).resolves.toBe('ok');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('gives up after three attempts', async () => {
+    const fetchMock = vi.fn().mockRejectedValue(new TypeError('fetch failed'));
+    vi.stubGlobal('fetch', fetchMock);
+    const assertion = expect(fetchText('https://example.test/a.csv')).rejects.toThrow('fetch failed');
+    await vi.runAllTimersAsync();
+    await assertion;
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it('does not retry HTTP errors', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response('', { status: 500 }));
+    vi.stubGlobal('fetch', fetchMock);
+    await expect(fetchText('https://example.test/a.csv')).rejects.toThrow('500');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });
 

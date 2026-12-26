@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Banknote, ChartLine, Clock3, ExternalLink, Images, Info, Mail, MapPin, Phone, Sun, Waves } from 'lucide-react';
@@ -9,8 +10,8 @@ import { ImageGallery } from '@/components/image-gallery';
 import { LocalForecast } from '@/components/local-forecast';
 import { formatReadingDate } from '@/lib/format-date';
 import { formatTemperature, temperatureWarmth } from '@/lib/format-temperature';
-import { getLocalForecast } from '@/lib/meteoswiss';
-import { getSwimmingLocation, getTemperatureTimeseries, latestLocationNews, normalizeRouteIdentifier, swimmingLocationExists, WiewarmApiError, type Basin } from '@/lib/wiewarm-api';
+import { getLocalForecast, type DailyForecast } from '@/lib/meteoswiss';
+import { getSwimmingLocation, getTemperatureTimeseries, latestLocationNews, normalizeRouteIdentifier, swimmingLocationExists, WiewarmApiError, type Basin, type SwimmingLocationDetail } from '@/lib/wiewarm-api';
 
 type RouteParams = { identifier: string };
 
@@ -59,21 +60,7 @@ export default async function SwimmingLocationPage({ params }: { params: Promise
     throw error;
   }
 
-  // History is optional: the page still renders when the timeseries is unavailable.
-  const [series, forecast] = await Promise.all([
-    getTemperatureTimeseries(location.badid).catch((error: unknown) => {
-      console.warn('Temperature history unavailable', error instanceof Error ? error.message : error);
-      return null;
-    }),
-    // The forecast is optional too.
-    getLocalForecast(location.postalCode).catch((error: unknown) => {
-      console.warn('Weather forecast unavailable', error instanceof Error ? error.message : error);
-      return [];
-    }),
-  ]);
-
   const addressLines = [location.address1, location.address2, [location.postalCode, location.city].filter(Boolean).join(' ')].filter(Boolean);
-  const uvIsRecent = location.uvDate && isRecent(location.uvDate, 7);
   const latestNews = latestLocationNews(location.notices, 1);
   const visibleNotices = latestNews.length ? [...latestNews, ...location.notices.filter((notice) => !latestNews.some((item) => item.date === notice.date && item.info === notice.info))] : location.notices;
 
@@ -115,18 +102,42 @@ export default async function SwimmingLocationPage({ params }: { params: Promise
             {location.website ? <a href={location.website} target="_blank" rel="noreferrer"><ExternalLink aria-hidden="true" /> Website</a> : null}</div>
           <a className="button-link" href={directionsUrl(location)} target="_blank" rel="noreferrer"><MapPin aria-hidden="true" /> Route öffnen</a>
         </section> : null}
-        {(uvIsRecent || forecast.length) ? <section className="weather-card" aria-labelledby="weather-heading"><div className="section-heading"><div className="section-icon sunny"><Sun aria-hidden="true" /></div><h2 id="weather-heading">Wetter</h2></div>
-          {uvIsRecent && location.uvValue !== null ? <div className="uv-reading"><span>UV {location.uvValue}</span><small>{location.uvDatePretty}{location.uvStationName ? ` · ${location.uvStationName}` : ''}</small></div> : null}
-          {forecast.length ? <LocalForecast days={forecast} /> : null}
-        </section> : null}
+        <Suspense fallback={<WeatherCard location={location} forecast={[]} />}><WeatherSection location={location} /></Suspense>
       </aside>
     </div>
 
-    {series && series.pools.length && series.points.length ? <section className="detail-card history-card" aria-labelledby="history-heading">
-      <div className="section-heading"><div className="section-icon"><ChartLine aria-hidden="true" /></div><div><p>Verlauf</p><h2 id="history-heading">Temperaturverlauf</h2></div></div>
-      <TemperatureHistory series={series} mainPoolIds={location.basins.filter((basin) => basin.isMain).map((basin) => basin.beckenid)} />
-    </section> : null}
+    <Suspense fallback={null}><HistorySection location={location} /></Suspense>
   </main>;
+}
+
+// Weather and history are optional and streamed in, so slow or failing sources never block the page.
+async function WeatherSection({ location }: { location: SwimmingLocationDetail }) {
+  const forecast = await getLocalForecast(location.postalCode).catch((error: unknown) => {
+    console.warn('Weather forecast unavailable', error instanceof Error ? error.message : error);
+    return [];
+  });
+  return <WeatherCard location={location} forecast={forecast} />;
+}
+
+function WeatherCard({ location, forecast }: { location: SwimmingLocationDetail; forecast: DailyForecast[] }) {
+  const uvIsRecent = location.uvDate && isRecent(location.uvDate, 7);
+  if (!uvIsRecent && !forecast.length) return null;
+  return <section className="weather-card" aria-labelledby="weather-heading"><div className="section-heading"><div className="section-icon sunny"><Sun aria-hidden="true" /></div><h2 id="weather-heading">Wetter</h2></div>
+    {uvIsRecent && location.uvValue !== null ? <div className="uv-reading"><span>UV {location.uvValue}</span><small>{location.uvDatePretty}{location.uvStationName ? ` · ${location.uvStationName}` : ''}</small></div> : null}
+    {forecast.length ? <LocalForecast days={forecast} /> : null}
+  </section>;
+}
+
+async function HistorySection({ location }: { location: SwimmingLocationDetail }) {
+  const series = await getTemperatureTimeseries(location.badid).catch((error: unknown) => {
+    console.warn('Temperature history unavailable', error instanceof Error ? error.message : error);
+    return null;
+  });
+  if (!series || !series.pools.length || !series.points.length) return null;
+  return <section className="detail-card history-card" aria-labelledby="history-heading">
+    <div className="section-heading"><div className="section-icon"><ChartLine aria-hidden="true" /></div><div><p>Verlauf</p><h2 id="history-heading">Temperaturverlauf</h2></div></div>
+    <TemperatureHistory series={series} mainPoolIds={location.basins.filter((basin) => basin.isMain).map((basin) => basin.beckenid)} />
+  </section>;
 }
 
 // Matches either an HTML anchor embedded in the API text (groups 1-2) or a bare URL (group 3).

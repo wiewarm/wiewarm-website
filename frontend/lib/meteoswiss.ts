@@ -10,6 +10,8 @@ type DailyValues = Map<string, Map<string, number | null>>;
 const FORECAST_DAYS = 4;
 const CACHE_MS = 60 * 60 * 1000;
 const FETCH_TIMEOUT_MS = 20_000;
+const FETCH_ATTEMPTS = 3;
+const RETRY_BASE_MS = 500;
 const MAX_RUN_FALLBACK_HOURS = 4;
 // Postal-code points have point_type_id 2; stations (1) and mountain points of interest are ignored.
 const POSTAL_POINT_TYPE = '2';
@@ -83,7 +85,25 @@ function zurichDate(date: Date): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
 }
 
-async function fetchText(url: string): Promise<string | null> {
+/**
+ * Retries dropped connections with exponential backoff and jitter, as MeteoSwiss recommends:
+ * https://opendatadocs.meteoswiss.ch/general/download
+ * Timeouts and HTTP errors are not retried.
+ */
+export async function fetchText(url: string): Promise<string | null> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fetchTextOnce(url);
+    } catch (error) {
+      // fetch reports network failures, including resets while reading the body, as TypeError.
+      if (!(error instanceof TypeError) || attempt >= FETCH_ATTEMPTS) throw error;
+      const delay = RETRY_BASE_MS * 2 ** (attempt - 1) * (0.5 + Math.random() / 2);
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+  }
+}
+
+async function fetchTextOnce(url: string): Promise<string | null> {
   const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`MeteoSwiss returned ${response.status} for ${url}`);
