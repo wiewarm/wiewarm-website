@@ -229,9 +229,12 @@ html { scrollbar-gutter: stable; }
 /* Two tracks so opening hours and prices can sit side by side; every other card spans both. */
 .detail-primary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .detail-primary > :not(.detail-half) { grid-column: 1 / -1; }
-/* Beside the sidebar, two half cards only fit from about 1000px; below that they stack. */
-@media (max-width: 1000px) { .detail-primary { grid-template-columns: minmax(0, 1fr); } }
 .detail-sidebar { position: sticky; top: var(--space-block); }
+/* The basin table and the half cards need the full width here, so the sidebar cards move below them, side by side if they fit. */
+@media (max-width: 1000px) {
+  .detail-layout { grid-template-columns: minmax(0, 1fr); }
+  .detail-sidebar { position: static; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); }
+}
 /* Cards: white on the lake background; contact and weather sit on deep blue. */
 .detail-card, .contact-card, .weather-card { overflow: hidden; padding: var(--space-card); border-radius: var(--radius-panel); }
 .detail-card, .error-card { border: var(--border-faint); background: var(--card); box-shadow: var(--shadow-card); }
@@ -309,7 +312,7 @@ html { scrollbar-gutter: stable; }
   .basin-table :is(th, td):nth-child(2) { grid-row: 1; grid-column: 2; justify-self: end; }
   .basin-table :is(th, td):nth-child(3) { grid-row: 2; grid-column: 1; justify-self: start; }
   .basin-table :is(th, td):nth-child(4) { grid-row: 2; grid-column: 2; justify-self: end; text-align: right; color: var(--muted-foreground); font-size: var(--fs-note); white-space: nowrap; }
-  .detail-layout, .detail-primary { grid-template-columns: minmax(0, 1fr); }.detail-sidebar { position: static; }
+  .detail-primary { grid-template-columns: minmax(0, 1fr); }
   .notice-list article { grid-template-columns: 1fr; gap: var(--space-icon); }
   .image-gallery button { flex-basis: calc((100% - var(--space-inner)) / 2); }
   /* Temperature table as two-line rows: Bad over Ort on the left, Wasser over the measurement time on the right.
