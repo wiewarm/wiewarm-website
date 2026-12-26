@@ -62,6 +62,13 @@ describe('fetchText', () => {
     expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 
+  it.each([403, 404])('treats status %i as a missing file', async (status) => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response('', { status }));
+    vi.stubGlobal('fetch', fetchMock);
+    await expect(fetchText('https://example.test/a.csv')).resolves.toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it('does not retry HTTP errors', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response('', { status: 500 }));
     vi.stubGlobal('fetch', fetchMock);

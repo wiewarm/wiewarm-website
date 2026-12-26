@@ -105,7 +105,8 @@ export async function fetchText(url: string): Promise<string | null> {
 
 async function fetchTextOnce(url: string): Promise<string | null> {
   const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
-  if (response.status === 404) return null;
+  // The file server answers 403, not 404, for files that do not exist (yet), such as a run that is not published.
+  if (response.status === 403 || response.status === 404) return null;
   if (!response.ok) throw new Error(`MeteoSwiss returned ${response.status} for ${url}`);
   return new TextDecoder('latin1').decode(await response.arrayBuffer());
 }
