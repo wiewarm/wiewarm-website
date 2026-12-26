@@ -220,7 +220,9 @@ html { scrollbar-gutter: stable; }
 .back-link svg { width: 1rem; height: 1rem; transition: transform .15s; }
 .back-link:hover svg { transform: translateX(-2px); }
 @media (prefers-reduced-motion: reduce) { .back-link:hover svg { transform: none; } }
-.detail-hero { margin-bottom: var(--space-section); }
+/* Back link and title start on the card content edge, in line with the menu icon. */
+.detail-main > .back-link { margin-left: var(--space-card); }
+.detail-hero { margin: 0 var(--space-card) var(--space-section); }
 .detail-hero h1 { margin: 0; color: var(--foreground); font-size: var(--fs-display); line-height: 1; letter-spacing: -.055em; }
 .detail-layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: var(--space-card); align-items: start; }
 .detail-primary, .detail-sidebar { display: grid; gap: var(--space-card); }
@@ -354,7 +356,8 @@ html { scrollbar-gutter: stable; }
 .menu-item small { color: var(--muted-foreground); font-size: var(--fs-note); }
 
 /* Info page */
-.info-intro { margin-bottom: var(--space-page); }
+/* Starts on the card content edge, like the menu icon and the pool page title. */
+.info-intro { margin: 0 var(--space-card) var(--space-page); }
 .info-intro h1 { margin: 0 0 var(--space-tight); font-size: var(--fs-display); line-height: 1.05; letter-spacing: -.05em; }
 .info-intro p:not(.eyebrow) { margin: 0; color: var(--muted-foreground); font-size: var(--fs-lead); }
 /* Multi-column flow instead of a grid: cards of very different heights stack without row gaps (masonry-like).
@@ -404,7 +407,7 @@ html { scrollbar-gutter: stable; }
 
 .admin-main { display: grid; align-content: start; gap: var(--space-section); }
 .login-card { width: min(100%, 30rem); margin-inline: auto; }
-.login-card .info-intro { margin-bottom: var(--space-card); }
+.login-card .info-intro { margin: 0 0 var(--space-card); }
 .login-card .info-intro p:last-child { font-size: var(--fs-body); }
 /* A card title, not a page title: the card is too narrow for --fs-display. */
 .login-card .info-intro h1 { font-size: var(--fs-title); line-height: 1.1; letter-spacing: -.04em; }
