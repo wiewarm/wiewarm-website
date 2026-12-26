@@ -90,7 +90,7 @@ export default async function SwimmingLocationPage({ params }: { params: Promise
             <TableBody>{location.basins.map((basin) => <TableRow key={basin.beckenid}><TableCell><strong>{basin.name}</strong><small>{basin.type}</small></TableCell>
               <TableCell>{basin.temp === null ? '–' : <data className="temperature-value tabular-nums" value={basin.temp} data-warmth={temperatureWarmth(basin.temp)}>{formatTemperature(basin.temp)}</data>}</TableCell>
               <TableCell><Badge className="status-pill" variant="secondary" data-open={basin.status.toLocaleLowerCase('de-CH').includes('geöffnet') || undefined}>{basin.status || 'Unbekannt'}</Badge></TableCell>
-              <TableCell><time dateTime={basin.date}>{basin.date ? formatReadingDate(basin.datePretty, basin.date) : '–'}</time>{isStale(basin) ? <small className="stale-label">Älterer Messwert</small> : null}</TableCell>
+              <TableCell><time dateTime={basin.date}>{basin.date ? formatReadingDate(basin.datePretty, basin.date) : '–'}</time>{isStale(basin) ? <small className="outdated-reading">Älterer Messwert</small> : null}</TableCell>
             </TableRow>)}</TableBody></Table> : <p className="muted-copy">Keine Beckenangaben verfügbar.</p>}
 
         </section>

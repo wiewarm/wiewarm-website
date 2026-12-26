@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowDown, ArrowRight, ArrowUp, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, SearchX, X } from 'lucide-react';
 import { PageSizeSelect } from '@/components/page-size-select';
 import { SearchAutocomplete } from '@/components/search-autocomplete';
 import { Pagination, PaginationContent, PaginationItem, PaginationLink } from '@/components/ui/pagination';
@@ -67,7 +67,7 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Pa
         <TableCell>{row.becken}</TableCell><TableCell><data className="temperature-value tabular-nums" value={row.temp} data-warmth={temperatureWarmth(row.temp)}>{formatTemperature(row.temp)}</data></TableCell>
         <TableCell><time className="whitespace-nowrap tabular-nums" dateTime={row.date}>{formatReadingDate(row.datePretty, row.date)}</time>{isOutdatedReading(row.date) ? <small className="outdated-reading">Älterer Messwert</small> : null}</TableCell><TableCell><span className="whitespace-nowrap tabular-nums">{row.plz || '–'}</span></TableCell>
         <TableCell><span className="canton-pill">{row.kanton || '–'}</span></TableCell>
-      </TableRow>)}</TableBody></Table> : <div className="empty-state"><Search aria-hidden="true" /><h2>Hier ist es noch ganz still.</h2><p>Für diese Suche haben wir keine Messwerte. Versuche einen anderen Ort.</p><Link className="button-link" href="/#temperaturen">Alle Temperaturen anzeigen <ArrowRight aria-hidden="true" /></Link></div>}
+      </TableRow>)}</TableBody></Table> : <div className="empty-state"><SearchX aria-hidden="true" /><p className="eyebrow">Keine Treffer</p><h2>Dazu haben wir nichts gefunden</h2><p>Prüfe die Schreibweise oder suche nach einem anderen Ort, einer Badi oder einem Gewässer.</p><Link className="button-link" href="/#temperaturen">Alle Temperaturen anzeigen</Link></div>}
 
       {query.pageSize !== 'all' && pageCount > 1 ? <Pagination className="table-pagination" aria-label="Seitennavigation"><PaginationContent>
         <PaginationItem><PaginationLink className="pagination-arrow" href={page > 1 ? `/?${toQueryString(query, { page: page - 1 })}#temperaturen` : undefined} aria-label="Vorherige Seite" aria-disabled={page <= 1}><ChevronLeft aria-hidden="true" /></PaginationLink></PaginationItem>

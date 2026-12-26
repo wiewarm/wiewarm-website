@@ -43,6 +43,8 @@
   --space-hair: calc(var(--spacing) * 1); --space-icon: calc(var(--spacing) * 1.5); --space-tight: calc(var(--spacing) * 2);
   --space-inner: calc(var(--spacing) * 3); --space-block: calc(var(--spacing) * 4); --space-card: calc(var(--spacing) * 5);
   --space-section: calc(var(--spacing) * 6); --space-page: calc(var(--spacing) * 8);
+  /* Empty and error states: vertical inset, icon size and text width. */
+  --state-inset: calc(var(--spacing) * 16); --state-icon-size: 2.8rem; --state-measure: 46ch;
   /* Top of every subpage below the header, and the size of round header-level controls (menu, back link). */
   --page-top: var(--space-section); --control-size: 2.75rem;
   /* Type scale: note for hints, meta for labels and badges, small for compact lists, body for controls and table text,
@@ -149,7 +151,7 @@ html { scrollbar-gutter: stable; }
 [data-slot='select-item'][data-selected] { font-weight: 650; }
 [data-slot='select-item'] svg { color: var(--primary); }
 .canton-filter { flex: none; width: 10rem; height: 3.2rem; }
-.outdated-reading { display: block; margin-top: var(--spacing); color: #a3470f; font-size: var(--fs-note); font-weight: 600; }
+.outdated-reading, .basin-table td .outdated-reading { display: block; margin-top: var(--spacing); color: #a3470f; font-size: var(--fs-note); font-weight: 600; }
 .search-suggestions { position: absolute; z-index: 30; top: calc(100% + var(--space-icon)); right: 0; left: 0; max-height: min(18rem, 50dvh); margin: 0; padding: var(--spacing); overflow-y: auto; overscroll-behavior: contain; list-style: none; border-radius: var(--radius-card); color: var(--popover-foreground); background: var(--popover); box-shadow: var(--shadow-card); }
 .search-suggestions[hidden] { display: none; }
 /* The typed part of each suggestion, bold like in common search fields. */
@@ -198,11 +200,11 @@ html { scrollbar-gutter: stable; }
 .pagination-arrow[aria-disabled='true'] { opacity: .5; pointer-events: none; }
 .page-indicator { display: inline-block; min-width: 7.5rem; text-align: center; color: var(--muted-foreground); font-size: var(--fs-body); }
 [aria-disabled=true] { pointer-events: none; opacity: .42; }
-.empty-state, .error-card { display: grid; justify-items: center; text-align: center; padding: 4rem var(--space-section); }
-.empty-state svg, .error-card > svg { width: 2.8rem; height: 2.8rem; color: var(--primary); margin-bottom: var(--space-block); }
+.empty-state, .error-card { display: grid; justify-items: center; text-align: center; padding: var(--state-inset) var(--space-section); }
+/* Direct children only, so icons inside a button keep their own size and colour. */
+.empty-state > svg, .error-card > svg { width: var(--state-icon-size); height: var(--state-icon-size); color: var(--primary); margin-bottom: var(--space-block); }
 .empty-state h2 { margin: 0; font-size: var(--fs-h2); }
-.empty-state p, .error-card > p:not(.eyebrow) { color: var(--muted-foreground); }
-.error-card > p:not(.eyebrow) { max-width: 46ch; margin: var(--space-block) 0 var(--space-section); }
+.empty-state > p:not(.eyebrow), .error-card > p:not(.eyebrow) { max-width: var(--state-measure); margin: var(--space-block) 0 var(--space-section); color: var(--muted-foreground); }
 .error-card { max-width: 700px; margin: var(--space-page) auto; border-radius: var(--radius-panel); }
 .error-card h1 { margin: 0; max-width: 760px; font-size: var(--fs-display); line-height: .98; letter-spacing: -.065em; }
 /* Primary action: flat lake blue, no gradient or glow. Also on shadcn <Button>, whose fixed height and border it resets. */
@@ -223,6 +225,8 @@ html { scrollbar-gutter: stable; }
 /* Two tracks so opening hours and prices can sit side by side; every other card spans both. */
 .detail-primary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .detail-primary > :not(.detail-half) { grid-column: 1 / -1; }
+/* Beside the sidebar, two half cards only fit from about 1000px; below that they stack. */
+@media (max-width: 1000px) { .detail-primary { grid-template-columns: minmax(0, 1fr); } }
 .detail-sidebar { position: sticky; top: var(--space-block); }
 /* Cards: white on the lake background; contact and weather sit on deep blue. */
 .detail-card, .contact-card, .weather-card { overflow: hidden; padding: var(--space-card); border-radius: var(--radius-panel); }
@@ -253,7 +257,6 @@ html { scrollbar-gutter: stable; }
 .status-pill::before { width: .45rem; height: .45rem; flex: 0 0 auto; border-radius: 50%; background: currentColor; opacity: .6; content: ''; }
 .status-pill[data-open] { color: #13866f; }
 .status-pill[data-open]::before { opacity: 1; }
-.stale-label { color: var(--destructive) !important; font-weight: 750; }
 .news-panel { margin-top: var(--space-card); padding-top: var(--space-block); border-top: var(--border-hairline); }
 .news-panel h3 { margin: 0 0 var(--space-inner); font-size: var(--fs-body); letter-spacing: -.02em; }
 .notice-list { display: grid; gap: var(--space-inner); }
