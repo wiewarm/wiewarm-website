@@ -1,4 +1,5 @@
 import * as React from 'react';
+import Link from 'next/link';
 
 import { cn } from '@/lib/utils';
 import { buttonVariants, type Button } from '@/components/ui/button';
@@ -46,19 +47,19 @@ function PaginationLink({
   className,
   isActive,
   size = 'icon',
+  href,
   ...props
 }: PaginationLinkProps) {
   // A plain link with button styling: wrapping it in Button added role="button" and tabIndex,
   // and its data-slot="button" clashed with "pagination-link" (hydration mismatch).
-  return (
-    <a
-      aria-current={isActive ? 'page' : undefined}
-      data-slot="pagination-link"
-      data-active={isActive}
-      className={cn(buttonVariants({ variant: isActive ? 'outline' : 'ghost', size }), className)}
-      {...props}
-    />
-  );
+  const linkProps = {
+    'aria-current': isActive ? ('page' as const) : undefined,
+    'data-slot': 'pagination-link',
+    'data-active': isActive,
+    className: cn(buttonVariants({ variant: isActive ? 'outline' : 'ghost', size }), className),
+    ...props,
+  };
+  return href ? <Link href={href} {...linkProps} /> : <a {...linkProps} />;
 }
 
 function PaginationPrevious({
